@@ -1,0 +1,44 @@
+[package]
+name = "mindthedragons"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "The Mind the Dragons Hatchling for Rust: shows the owner of an MCP server how AI apps use its tools."
+license = "Apache-2.0"
+repository = "https://github.com/mind-the-dragons/mindthedragons-rust"
+homepage = "https://mindthedragons.com"
+documentation = "https://docs.rs/mindthedragons"
+readme = "README.md"
+keywords = ["mcp", "analytics", "model-context-protocol", "tower", "middleware"]
+categories = ["web-programming", "development-tools"]
+include = ["src/**", "README.md", "CHANGELOG.md", "LICENSE", "Cargo.toml"]
+
+[features]
+# "tower": the one line for a server on the web (any tower service: axum, hyper, the official
+# rmcp package). "tokio": the one line for a server over standard input and output that reads
+# and writes with tokio. "rustls" or "native-tls": how records are sent over HTTPS. "rustls" is
+# written in Rust and brings its own list of certificate authorities. "native-tls" uses what the
+# computer has.
+default = ["tower", "tokio", "rustls"]
+tower = ["dep:tower-service", "dep:tower-layer", "dep:http", "dep:http-body", "dep:bytes"]
+tokio = ["dep:tokio"]
+rustls = ["ureq/rustls"]
+native-tls = ["ureq/native-tls"]
+
+[dependencies]
+regex = { version = "1.10", default-features = false, features = ["std", "perf", "unicode-case"] }
+ureq = { version = "3.1", default-features = false }
+getrandom = ">=0.3, <0.5"
+tower-service = { version = "0.3", optional = true }
+tower-layer = { version = "0.3", optional = true }
+http = { version = "1", optional = true }
+http-body = { version = "1", optional = true }
+bytes = { version = "1", optional = true }
+tokio = { version = "1", optional = true, default-features = false }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros", "io-util", "time"] }
+http-body-util = "0.1"
+
+[package.metadata.docs.rs]
+all-features = false

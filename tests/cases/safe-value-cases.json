@@ -1,0 +1,1392 @@
+{
+ "about": "Cases for the filter that keeps secrets out of collected values. The same list is run against the filter in the tracking code and the one in the ingest service, so the two cannot drift apart. Each value is given in parts that are joined before use, so that no line of this file looks like a real secret to a secret scanner. Every value here is made up. 'want' null means the value must not be sent.",
+ "cases": [
+  {
+   "name": "project",
+   "parts": [
+    "Not A Real Project"
+   ],
+   "want": "Not A Real Project"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "What does Hello, World cost?"
+   ],
+   "want": "What does Hello, World cost?"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "key features of Hello, World"
+   ],
+   "want": "key features of Hello, World"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "What a token is in NLP"
+   ],
+   "want": "What a token is in NLP"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "the secret is out"
+   ],
+   "want": "the secret is out"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "basic information"
+   ],
+   "want": "basic information"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "the key is simplicity"
+   ],
+   "want": "the key is simplicity"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "password reset"
+   ],
+   "want": "password reset"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "2026-12-07 10:30:00"
+   ],
+   "want": "2026-12-07 10:30:00"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "2026-01-01/2026-12-31"
+   ],
+   "want": "2026-01-01/2026-12-31"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "192.168.100.200"
+   ],
+   "want": "192.168.100.200"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "550e8400-e29b-41d4-a716-446655440000"
+   ],
+   "want": "550e8400-e29b-41d4-a716-446655440000"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "ORDER_2026_000123_A"
+   ],
+   "want": "ORDER_2026_000123_A"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "create_content_brief_v2"
+   ],
+   "want": "create_content_brief_v2"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/products/summer_collection_2026"
+   ],
+   "want": "https://example.com/products/summer_collection_2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/blog/how-to-rank-in-2026"
+   ],
+   "want": "https://example.com/blog/how-to-rank-in-2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "Asia-Pacific"
+   ],
+   "want": "Asia-Pacific"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "Ghostwriter"
+   ],
+   "want": "Ghostwriter"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "ghostbusters"
+   ],
+   "want": "ghostbusters"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "InternationalizationService"
+   ],
+   "want": "InternationalizationService"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "11/01/2026"
+   ],
+   "want": "11/01/2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "2026-11-01"
+   ],
+   "want": "2026-11-01"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "500"
+   ],
+   "want": "500"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "true"
+   ],
+   "want": "true"
+  },
+  {
+   "name": "keyword",
+   "parts": [
+    "dragons"
+   ],
+   "want": "dragons"
+  },
+  {
+   "name": "language_code",
+   "parts": [
+    "en"
+   ],
+   "want": "en"
+  },
+  {
+   "name": "start_date",
+   "parts": [
+    "tomorrow"
+   ],
+   "want": "tomorrow"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "wJalrXUtnFEMI/K7MDENG/",
+    "bPxRfiCYEXAMPLEKEY"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "MIIEvQIBADANBg/kqhkiG9w0B/",
+    "AQEFAASC/BKcwggSj"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "AC4A-E02B-",
+    "487D-8816"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "pass",
+    "word for admin is ",
+    "hunter2"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "my pass",
+    "word ",
+    "hunter2"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "pass: ",
+    "hunter2"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "pw: ",
+    "hunter2"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "key: ",
+    "9f8e7d6c5b4a"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "secret key is ",
+    "hunter2"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "pass",
+    "word=",
+    "hunter2"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "client_sec",
+    "ret: ",
+    "Xy7!kPq2#Lm9"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "my pass",
+    "word is ",
+    "Tr0ub4dor&3"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "Bearer ",
+    "abc123"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "Authorization: Basic ",
+    "YWRtaW46aHVudGVyMg=="
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "deadbeef",
+    "12345678"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "a1b2c3d4e5",
+    "f6g7h8i9j0"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "abc123def456",
+    ".ghi789jkl012",
+    ".mno345pqr678"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "AbCdEfGhIjKlMnOpQr",
+    "StUvWxYzAbCdEfGh"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "sk-live-",
+    "9f8e7d6c5b4a39281706"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "ghp_",
+    "abcdefghij1234567890"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "eyJhbGciOiJIUzI1",
+    ".eyJzdWIiOiIxMjM0",
+    ".sig"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "postgres://admin:",
+    "Hunter2!",
+    "@db/prod"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://deploy:",
+    "s3cr3tpw",
+    "@internal/repo"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "otp 483920"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "pass",
+    "word is\u00a0",
+    "hunter2"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "Bearer\u00a0",
+    "abcdefgh1"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "   "
+   ],
+   "want": null
+  },
+  {
+   "name": "password",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "pw",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "pswd",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "api_key",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "apiKey",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "access_key",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "user_email",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "emailaddress",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "emails",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "authToken",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "accesstoken",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "tokens",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "secretkey",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "session-id",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "phone",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "phonenumber",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "creditcard",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "passcode",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "jwt",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "bearer",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "dob",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "verification_code",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "mnemonic",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "seed",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "recovery_phrase",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "passport",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "social_security",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "tax_id",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "bank_account",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "account_number",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "username",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "login",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "keys",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "passwords",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "note",
+   "parts": [
+    "posts by dana@example.com please"
+   ],
+   "want": "posts by [email] please"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "write to jos\u00e9@example.com"
+   ],
+   "want": "write to [email]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "write to fran\u00e7ois@example.com now"
+   ],
+   "want": "write to [email] now"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "john.smith%40example.com"
+   ],
+   "want": "[email]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "john@localhost"
+   ],
+   "want": "[email]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "call +1 (555) 010-9999 now"
+   ],
+   "want": "call [number] now"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "call 555/123/4567"
+   ],
+   "want": "call [number]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "card 4111 1111 1111 1111"
+   ],
+   "want": "card [number]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "card 4111\u00a01111\u00a01111\u00a01111"
+   ],
+   "want": "card [number]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "card 4111_1111_1111_1111"
+   ],
+   "want": "card [number]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "card \uff14\uff11\uff11\uff11 \uff11\uff11\uff11\uff11 \uff11\uff11\uff11\uff11 \uff11\uff11\uff11\uff11"
+   ],
+   "want": "card [number]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "ssn 123-45-6789"
+   ],
+   "want": "ssn [number]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "ssn 123 45 6789"
+   ],
+   "want": "ssn [number]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "tel 06\u00a012\u00a034\u00a056\u00a078"
+   ],
+   "want": "tel [number]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "1765152000"
+   ],
+   "want": "[number]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "a\r\nb"
+   ],
+   "want": "a b"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "  spaces\tand\ncontrol  "
+   ],
+   "want": "spaces and control"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "a\u0085b\u009fc"
+   ],
+   "want": "a b c"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "a\u00a0b@c.d"
+   ],
+   "want": "a [email]"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+   ],
+   "want": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word\u2026"
+  },
+  {
+   "name": "note",
+   "parts": [
+    "\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09"
+   ],
+   "want": "\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\ud83d\udc09\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://hooks.slack.com/services/T000/B000/",
+    "XXXXXXXXXXXX",
+    "XXXXXXXXXXXX"
+   ],
+   "want": "https://hooks.slack.com/services/T000/B000/\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://hooks.slack.com/services/T01ABCDEF/B01ABCDEFGH/",
+    "abcDEF123ghi",
+    "JKL456mnoPQR"
+   ],
+   "want": "https://hooks.slack.com/services/T01ABCDEF/B01ABCDEFGH/\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://app.example.com/invite/",
+    "aB3dE5gH7jK9mN1p",
+    "Q3sT5vW7yZ9bD1fG"
+   ],
+   "want": "https://app.example.com/invite/\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://app.example.com/invite/",
+    "aB3dE5gH7jK9mN1p",
+    "Q3sT5vW7yZ9bD1fG",
+    "/accept"
+   ],
+   "want": "https://app.example.com/invite/\u2026/accept"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://bucket.s3.amazonaws.com/file.pdf?X-Amz-Sig",
+    "nature=",
+    "0123abcd0123abcd",
+    "0123abcd0123abcd"
+   ],
+   "want": "https://bucket.s3.amazonaws.com/file.pdf"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/dl?si",
+    "g=",
+    "abcd1234",
+    "efgh"
+   ],
+   "want": "https://example.com/dl"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/cb?co",
+    "de=4/0",
+    "AbCdEfGh"
+   ],
+   "want": "https://example.com/cb"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/v1?api_k",
+    "ey=",
+    "abcd1234",
+    "efgh"
+   ],
+   "want": "https://example.com/v1"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/v1?apik",
+    "ey=",
+    "abcd1234",
+    "efgh"
+   ],
+   "want": "https://example.com/v1"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/v1?au",
+    "th=",
+    "abcd1234",
+    "efgh"
+   ],
+   "want": "https://example.com/v1"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/v1?si",
+    "d=",
+    "abcd1234",
+    "efgh"
+   ],
+   "want": "https://example.com/v1"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/page?tok",
+    "en=",
+    "abc12345"
+   ],
+   "want": "https://example.com/page"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/docs#acc",
+    "ess=",
+    "9f8e7d6c",
+    "5b4a3928"
+   ],
+   "want": "https://example.com/docs"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/search?q=dragons"
+   ],
+   "want": "https://example.com/search"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "HTTPS://Example.com/Products/?q=1"
+   ],
+   "want": "HTTPS://Example.com/Products/"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "see https://example.com/a?b=c and https://example.org/d#e now"
+   ],
+   "want": "see https://example.com/a and https://example.org/d now"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com"
+   ],
+   "want": "https://example.com"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/"
+   ],
+   "want": "https://example.com/"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "ftp://files.example.com/pub/report.pdf"
+   ],
+   "want": "ftp://files.example.com/pub/report.pdf"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/a/550e8400-e29b-41d4-a716-446655440000/b"
+   ],
+   "want": "https://example.com/a/550e8400-e29b-41d4-a716-446655440000/b"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://deploy",
+    "@",
+    "example.com/path"
+   ],
+   "want": "https://example.com/path"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://user:",
+    "password",
+    "@",
+    "example.com/path"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "www.example.com/invite/",
+    "aB3dE5gH7jK9mN1p",
+    "Q3sT5vW7yZ9bD1fG",
+    "?x=1"
+   ],
+   "want": "www.example.com/invite/\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://example.com/k/",
+    "xox",
+    "b-",
+    "12345-abcde"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "https://app.example.com/invite/\u2026"
+   ],
+   "want": "https://app.example.com/invite/\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "Bearer ",
+    "abcdefghijkl"
+   ],
+   "want": "Bearer \u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "Authorization header was: Basic ",
+    "dXNlcjpw",
+    "YXNz"
+   ],
+   "want": "Authorization header was: Basic \u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "Basic auth"
+   ],
+   "want": "Basic auth"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "BASIC AUTH REQUIRED"
+   ],
+   "want": "BASIC AUTH REQUIRED"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "Bearer token missing"
+   ],
+   "want": "Bearer token missing"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "Bearer \u2026"
+   ],
+   "want": "Bearer \u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "pass",
+    "word=",
+    "hunter"
+   ],
+   "want": "password=\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "pwd=",
+    "abc",
+    " sec",
+    "ret=",
+    "def",
+    " tok",
+    "en=",
+    "ghi"
+   ],
+   "want": "pwd=\u2026 secret=\u2026 token=\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "api_k",
+    "ey=",
+    "abcdefgh"
+   ],
+   "want": "api_key=\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "sid=",
+    "abcdefgh"
+   ],
+   "want": "sid=\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "password=\u2026"
+   ],
+   "want": "password=\u2026"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "monkey=george"
+   ],
+   "want": "monkey=george"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "keyboard=qwerty"
+   ],
+   "want": "keyboard=qwerty"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "invalid token format"
+   ],
+   "want": "invalid token format"
+  },
+  {
+   "name": "project",
+   "parts": [
+    "api_k",
+    "ey: ",
+    "abcd1234",
+    "efgh"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "secret_k",
+    "ey=",
+    "abc123"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "apik",
+    "ey: ",
+    "abc123"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "session_id: ",
+    "abc123"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "gh",
+    "r_",
+    "abcdefghij1234567890abcd"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "np",
+    "m_",
+    "abcdefghij1234567890abcdefghij123456"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "whs",
+    "ec_",
+    "abcdefghij1234567890abcd"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "S",
+    "G.",
+    "abcdefghij1234567890ab",
+    ".",
+    "abcdefghij1234567890abcdefghij1234567890abc"
+   ],
+   "want": null
+  },
+  {
+   "name": "project",
+   "parts": [
+    "npm_package_config_port"
+   ],
+   "want": "npm_package_config_port"
+  },
+  {
+   "name": "sid",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "signature",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "sig",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "nonce",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "cc",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "pan",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "cert",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "pem",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "dsn",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "connection_string",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "database_url",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "webhook_url",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "webhook",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "connectionString",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "DATABASE_URL",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "X-Amz-Signature",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "certificate",
+   "parts": [
+    "anything"
+   ],
+   "want": null
+  },
+  {
+   "name": "design",
+   "parts": [
+    "anything"
+   ],
+   "want": "anything"
+  },
+  {
+   "name": "company",
+   "parts": [
+    "anything"
+   ],
+   "want": "anything"
+  },
+  {
+   "name": "signal",
+   "parts": [
+    "anything"
+   ],
+   "want": "anything"
+  },
+  {
+   "name": "span",
+   "parts": [
+    "anything"
+   ],
+   "want": "anything"
+  },
+  {
+   "name": "panel",
+   "parts": [
+    "anything"
+   ],
+   "want": "anything"
+  },
+  {
+   "name": "inside",
+   "parts": [
+    "anything"
+   ],
+   "want": "anything"
+  },
+  {
+   "name": "concert",
+   "parts": [
+    "anything"
+   ],
+   "want": "anything"
+  },
+  {
+   "name": "success",
+   "parts": [
+    "anything"
+   ],
+   "want": "anything"
+  }
+ ]
+}

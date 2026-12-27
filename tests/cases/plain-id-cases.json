@@ -1,0 +1,284 @@
+{
+ "about": "Cases for the check that decides whether an ID may be sent and kept as it is, once a customer turned real IDs on. The same list is run against the check in the tracking code and the one in the ingest service, so the two cannot drift apart. Each ID is given in parts that are joined before use, so that no line of this file looks like a real secret to a secret scanner. Every ID here is made up. 'want' false means the ID is only ever sent scrambled.",
+ "cases": [
+  {
+   "parts": [
+    "usr_8f3k2"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "42"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "pro"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "550e8400-e29b-41d4-a716-446655440000"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "auth0|507f1f77",
+    "bcf86cd799439011"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "kJ8sD2mNq4RtY7",
+    "uVw1XzA3bC5eF6"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "acme.corp:team-7"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "v1.2.3"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "a.b.c"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "5551234567"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    ""
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    " "
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "dana",
+    "@",
+    "example.com"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "dana%40example.com"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "Dana Whitfield"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "+15551234567"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "-leading"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "user/42"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "line\nbreak"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "\u00fcn\u00efcode"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "sk",
+    "-",
+    "abcdefghijklmnop1234"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "gh",
+    "p_",
+    "abcdefghijklmnopqrstuvwx"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "mt",
+    "d_",
+    "abcdefghijklmnopqrstuv"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "AK",
+    "IA",
+    "ABCDEFGHIJKLMNOP"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "abcdefgh1",
+    ".",
+    "ijklmnop2",
+    ".",
+    "qrstuvwx3"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "abcdefgh.ijklmnop.qrstuvwx"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "live_",
+    "sk_",
+    "abcdefghijklmnop1234"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "glp",
+    "at-",
+    "abcdefghijklmnop1234"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "ya",
+    "29.",
+    "abcdefghijklmnop1234"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "123-45-",
+    "6789"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "task_force-1"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "desk-abcdefghijklmnopqrst"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "1234-56-7890"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "gh",
+    "r_",
+    "abcdefghij1234567890abcd"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "np",
+    "m_",
+    "abcdefghij1234567890abcdefghij123456"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "whs",
+    "ec_",
+    "abcdefghij1234567890abcd"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "S",
+    "G.",
+    "abcdefghij1234567890ab",
+    ".",
+    "abcdefghij1234567890abcdefghij1234567890abc"
+   ],
+   "want": false
+  },
+  {
+   "parts": [
+    "npm_package_config_port"
+   ],
+   "want": true
+  },
+  {
+   "parts": [
+    "SG.team.alpha"
+   ],
+   "want": true
+  }
+ ]
+}
