@@ -10,11 +10,8 @@ The Hatchling is the part that runs on your server. It is one line in your code.
 
 ## Install
 
-In your `Cargo.toml`:
-
-```toml
-[dependencies]
-mindthedragons = { git = "https://github.com/mind-the-dragons/mindthedragons-rust" }
+```sh
+cargo add mindthedragons
 ```
 
 Your server's key and the address to send to (the endpoint) come from Mind the Dragons when you add your server. Keep the key in a secret named `MINDTHEDRAGONS_KEY`. Never write it into your code.
@@ -231,7 +228,7 @@ The Hatchling reads and writes JSON itself and works out its fingerprints itself
 For a server over standard input and output that needs nothing of the web:
 
 ```toml
-mindthedragons = { git = "https://github.com/mind-the-dragons/mindthedragons-rust", default-features = false, features = ["tokio", "rustls"] }
+mindthedragons = { version = "0.1", default-features = false, features = ["tokio", "rustls"] }
 ```
 
 ## What it runs on
