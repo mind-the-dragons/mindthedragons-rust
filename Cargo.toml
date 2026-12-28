@@ -9,7 +9,7 @@ repository = "https://github.com/mind-the-dragons/mindthedragons-rust"
 homepage = "https://mindthedragons.com"
 documentation = "https://docs.rs/mindthedragons"
 readme = "README.md"
-keywords = ["mcp", "analytics", "model-context-protocol", "tower", "middleware"]
+keywords = ["mcp", "analytics", "mcp-server", "tower", "middleware"]
 categories = ["web-programming", "development-tools"]
 include = ["src/**", "README.md", "CHANGELOG.md", "LICENSE", "Cargo.toml"]
 
