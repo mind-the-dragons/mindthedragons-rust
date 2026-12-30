@@ -1387,6 +1387,14 @@
     "anything"
    ],
    "want": "anything"
-  }
+  },
+  { "name": "note", "parts": ["Call +1 555\u2011", "123\u2011", "4567 today"], "want": "Call [number] today" },
+  { "name": "note", "parts": ["4111\u2013", "1111\u2013", "1111\u2013", "1111"], "want": null },
+  { "name": "note", "parts": ["123\u2011", "45\u2011", "6789"], "want": "[number]" },
+  { "name": "note", "parts": ["\u0660\u0665\u0665\u0665 ", "\u0661\u0662\u0663 ", "\u0664\u0665\u0666\u0667"], "want": "[number]" },
+  { "name": "note", "parts": ["DE89 3704 ", "0044 0532 ", "0130 00"], "want": "[number]" },
+  { "name": "note", "parts": ["dana\u200b", "@", "example.com"], "want": "[email]" },
+  { "name": "note", "parts": ["2024\u20132025"], "want": "2024-2025" },
+  { "name": "note", "parts": ["Paris \u2014 Rome"], "want": "Paris - Rome" }
  ]
 }

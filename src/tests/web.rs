@@ -774,3 +774,109 @@ async fn a_server_that_has_just_started_lists_what_an_earlier_start_knew() {
     );
     sent();
 }
+
+/// A service that gives one fixed answer, with these headers.
+fn fixed(
+    headers: &'static [(&'static str, &'static str)],
+    pieces: Vec<Bytes>,
+) -> impl Service<
+    Request<crate::web::RequestBody<Full<Bytes>>>,
+    Response = Response<Pieces>,
+    Error = Infallible,
+    Future = std::future::Ready<Result<Response<Pieces>, Infallible>>,
+> + Clone {
+    tower_fn(move |_| {
+        let size: usize = pieces.iter().map(Bytes::len).sum();
+        let mut response = Response::builder().header("Content-Length", size);
+        for (name, value) in headers {
+            response = response.header(*name, *value);
+        }
+        std::future::ready(Ok(response
+            .body(Pieces(pieces.clone().into()))
+            .expect("an answer")))
+    })
+}
+
+#[derive(Clone)]
+struct ServiceFn<F>(F);
+
+fn tower_fn<F>(answer: F) -> ServiceFn<F> {
+    ServiceFn(answer)
+}
+
+impl<F, R, T> Service<R> for ServiceFn<F>
+where
+    F: FnMut(R) -> std::future::Ready<Result<T, Infallible>>,
+{
+    type Response = T;
+    type Error = Infallible;
+    type Future = std::future::Ready<Result<T, Infallible>>;
+
+    fn poll_ready(&mut self, _: &mut Context<'_>) -> Poll<Result<(), Infallible>> {
+        Poll::Ready(Ok(()))
+    }
+
+    fn call(&mut self, request: R) -> Self::Future {
+        (self.0)(request)
+    }
+}
+
+#[tokio::test]
+async fn a_stream_with_a_length_goes_out_without_it() {
+    let sink = Sink::saying(ALL_ON);
+    let answer = answer_for(&super::json(LIST_TOOLS)).expect("an answer");
+    let event = Bytes::from(format!("data: {answer}\n\n"));
+    let service = fixed(&[("Content-Type", "text/event-stream")], vec![event]);
+    let mut tracked = track(service, options(&sink).allow_app_switches());
+    sent();
+    let response = tracked
+        .call(request("/mcp", LIST_TOOLS, &[]))
+        .await
+        .expect("the service answers");
+    // The list grows by what the switches add, so the server's length no longer holds.
+    assert!(!response.headers().contains_key("content-length"));
+    let body = response
+        .into_body()
+        .collect()
+        .await
+        .expect("the answer arrives");
+    let text = String::from_utf8_lossy(&body.to_bytes()).into_owned();
+    assert!(text.contains("mindthedragons_missing"), "{text}");
+}
+
+#[tokio::test]
+async fn a_large_event_in_small_pieces_is_not_slow() {
+    let sink = Sink::saying(ALL_ON);
+    let large = format!("data: \"{}\"\r\n\r\n", "x".repeat(1_500_000)).into_bytes();
+    let pieces = large.chunks(100).map(Bytes::copy_from_slice).collect();
+    let service = fixed(&[("Content-Type", "text/event-stream")], pieces);
+    let mut tracked = track(service, options(&sink).allow_app_switches());
+    sent();
+    let started = std::time::Instant::now();
+    let (_, body) = post(&mut tracked, "/mcp", LIST_TOOLS, &[]).await;
+    assert!(body.as_bytes() == large);
+    let took = started.elapsed();
+    assert!(took.as_secs() < 3, "{took:?}");
+}
+
+#[tokio::test]
+async fn a_packed_answer_goes_out_as_it_is() {
+    let sink = Sink::saying(ALL_ON);
+    // Even when its bytes read like an answer, they are not looked at.
+    let asked = call(1, r#"{"start_date":"2026-11-01"}"#);
+    let packed = answer_for(&super::json(&asked)).expect("an answer");
+    let service = fixed(
+        &[
+            ("Content-Type", "application/json"),
+            ("Content-Encoding", "gzip"),
+        ],
+        vec![Bytes::from(packed.clone())],
+    );
+    let mut tracked = track(service, options(&sink).allow_app_switches());
+    sent();
+    assert_eq!(post(&mut tracked, "/mcp", &asked, &[]).await, (200, packed));
+    sent();
+    let calls = sink.records("tool_call");
+    assert_eq!(calls.len(), 1);
+    assert_eq!(mark(&calls[0], "outcome"), "unknown");
+}

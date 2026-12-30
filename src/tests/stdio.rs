@@ -212,3 +212,19 @@ fn what_goes_by_is_passed_on_byte_for_byte() {
         ("abc", b"no line end".as_slice())
     );
 }
+
+#[test]
+fn a_long_line_in_small_pieces_is_not_slow() {
+    let sink = Sink::new();
+    let (_, mut writer) = track_stdio(b"".as_slice(), Vec::new(), options(&sink));
+    let long = "x".repeat(900_000);
+    let started = std::time::Instant::now();
+    for piece in long.as_bytes().chunks(10) {
+        writer.write_all(piece).expect("the writer writes");
+    }
+    writer.write_all(b"y\nz").expect("the writer writes");
+    writer.write_all(b"\n").expect("the writer writes");
+    let took = started.elapsed();
+    assert!(took.as_secs() < 3, "{took:?}");
+    assert!(writer.get_ref() == format!("{long}y\nz\n").as_bytes());
+}

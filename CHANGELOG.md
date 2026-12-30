@@ -1,5 +1,14 @@
 # Changes
 
+## 0.1.1
+
+- With the switches allowed, a streamed answer for which your server gave a length goes out whole.
+- An answer that your server packs itself (gzip, for example) always goes out exactly as your server wrote it. How such a call ended is recorded as unknown.
+- A large streamed answer or a long line that your server writes in many small pieces no longer takes extra time.
+- What waits to be looked at now also has a limit in size (32 MB), so a rush of large answers cannot fill your server's memory. Calls past that are not recorded.
+- An email address, a phone number or a card number is now also recognised when it is written with full-width letters, Arabic digits, other kinds of dashes or characters nobody sees. Bank account numbers are left out too.
+- Two servers in one program that use the same key follow the strictest settings of the two: what one of them never sends (`never_send_values`, `never_send_real_ids`, `never_send_address`) is not sent for the other either.
+
 ## 0.1.0
 
 The first version.

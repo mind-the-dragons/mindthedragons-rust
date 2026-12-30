@@ -132,7 +132,9 @@ impl Session {
                 }
             }
             let session = self.clone();
-            later(move || session.saw_request(&text, noted, started, called_at));
+            later(text.len(), move || {
+                session.saw_request(&text, noted, started, called_at)
+            });
             out
         })
         .flatten()
@@ -215,7 +217,7 @@ impl Session {
                 lock(&self.held).retain(|noted| !noted.done());
             }
             let session = self.clone();
-            later(move || session.saw_answer(&kept, finished));
+            later(kept.len(), move || session.saw_answer(&kept, finished));
             out
         })
         .flatten()
@@ -302,10 +304,16 @@ impl<R> TrackedReader<R> {
             self.ready.append(&mut self.pending);
             return;
         }
+        // What was kept before has no line ending in it.
+        let mut searched = self.pending.len();
         self.pending.extend_from_slice(data);
         let mut from = 0;
-        while let Some(found) = self.pending[from..].iter().position(|byte| *byte == b'\n') {
-            let line = &self.pending[from..=from + found];
+        while let Some(found) = self.pending[searched..]
+            .iter()
+            .position(|byte| *byte == b'\n')
+        {
+            let end = searched + found + 1;
+            let line = &self.pending[from..end];
             if std::mem::take(&mut self.overlong) {
                 self.ready.extend_from_slice(line);
             } else {
@@ -314,7 +322,7 @@ impl<R> TrackedReader<R> {
                     None => self.ready.extend_from_slice(line),
                 }
             }
-            from += found + 1;
+            (from, searched) = (end, end);
         }
         self.pending.drain(..from);
         if self.pending.len() > MAX_STDIO_LINE {
@@ -382,15 +390,21 @@ impl<W> TrackedWriter<W> {
     /// Takes what the server wrote. Whole lines are looked at and go to what is to be written.
     fn take(&mut self, data: &[u8]) {
         let Some(session) = &self.session else { return };
+        // What was kept before has no line ending in it.
+        let mut searched = self.partial.len();
         self.partial.extend_from_slice(data);
         let mut from = 0;
-        while let Some(found) = self.partial[from..].iter().position(|byte| *byte == b'\n') {
-            let line = &self.partial[from..=from + found];
+        while let Some(found) = self.partial[searched..]
+            .iter()
+            .position(|byte| *byte == b'\n')
+        {
+            let end = searched + found + 1;
+            let line = &self.partial[from..end];
             match session.gave(line) {
                 Some(changed) => self.out.extend_from_slice(&changed),
                 None => self.out.extend_from_slice(line),
             }
-            from += found + 1;
+            (from, searched) = (end, end);
         }
         self.partial.drain(..from);
         if self.partial.len() > MAX_STDIO_LINE {

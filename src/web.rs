@@ -184,26 +184,32 @@ where
             let stream = header(&head.headers, CONTENT_TYPE)
                 .to_ascii_lowercase()
                 .contains("text/event-stream");
+            let encoding = header(&head.headers, CONTENT_ENCODING)
+                .trim()
+                .to_ascii_lowercase();
+            let packed = !encoding.is_empty() && encoding != "identity";
             seen.answered(
                 head.status.as_u16(),
                 stream,
+                packed,
                 header(&head.headers, "mcp-session-id"),
             );
             // An answer is only ever changed when the server sent it as plain JSON or as a stream,
             // not packed, and with a status that says the request itself was taken: 200, or the
             // 400 or 404 some servers give a call to a tool they do not have. Anything else goes
             // out as it is.
-            let encoding = header(&head.headers, CONTENT_ENCODING).to_ascii_lowercase();
             let taken = head.status == StatusCode::OK
                 || (!stream
                     && matches!(head.status, StatusCode::BAD_REQUEST | StatusCode::NOT_FOUND));
-            let noted = seen.switched().filter(|noted| {
-                (encoding.is_empty() || encoding == "identity")
-                    && taken
-                    && noted.waits(seen.core.recorder.listed())
-            });
+            let noted = seen
+                .switched()
+                .filter(|noted| !packed && taken && noted.waits(seen.core.recorder.listed()));
             let body = match noted {
-                Some(noted) if stream => ResponseBody::events(body, seen, noted),
+                Some(noted) if stream => {
+                    // An event can go out longer or shorter than the server wrote it.
+                    head.headers.remove(CONTENT_LENGTH);
+                    ResponseBody::events(body, seen, noted)
+                }
                 Some(noted) => held_whole(&seen, &noted, &mut head, body).await,
                 None => ResponseBody::passing(body, Some(seen)),
             };
@@ -467,6 +473,8 @@ impl<B: Body> Body for RequestBody<B> {
 /// An answer that goes out event by event, each one looked at as soon as it is complete.
 struct Events {
     held: Vec<u8>,
+    /// How much of what is held was already searched for the end of an event.
+    searched: usize,
     noted: Arc<Asked>,
 }
 
@@ -506,6 +514,7 @@ impl<RB: Body> ResponseBody<RB> {
         let mut body = ResponseBody::passing(body, Some(seen));
         body.events = Some(Events {
             held: Vec::new(),
+            searched: 0,
             noted,
         });
         body
@@ -522,9 +531,12 @@ impl<RB: Body> ResponseBody<RB> {
         events.held.extend_from_slice(piece);
         let mut release = events.held.len() > MAX_WATCHED_ANSWER;
         while !release {
-            let Some(end) = event_end_in(&events.held) else {
+            let Some(end) = event_end_in(&events.held, events.searched) else {
+                // What was searched is not searched again. The end of an event has four signs at most.
+                events.searched = events.held.len().saturating_sub(3);
                 break;
             };
+            events.searched = 0;
             let event: Vec<u8> = events.held.drain(..end).collect();
             let adjusted = guarded(|| adjust_event(&event, &events.noted, seen)).flatten();
             self.ready.push_back(Bytes::from(adjusted.unwrap_or(event)));
@@ -691,9 +703,9 @@ fn adjust_event(event: &[u8], noted: &Asked, seen: &Exchange) -> Option<Vec<u8>>
     Some(written.join(ending).into_bytes())
 }
 
-/// Says where the first event of an event stream ends: just after its empty line. `None` when it has not all arrived.
-fn event_end_in(text: &[u8]) -> Option<usize> {
-    let mut at = 0;
+/// Says where the first event of an event stream ends: just after its empty line. `None` when it
+/// has not all arrived. It looks from `at` on.
+fn event_end_in(text: &[u8], mut at: usize) -> Option<usize> {
     while at < text.len() {
         let sign = text[at];
         if sign != b'\n' && sign != b'\r' {
@@ -726,6 +738,8 @@ struct Seeing {
     too_large: bool,
     status: u16,
     stream: bool,
+    /// The server packed the answer (gzip, for example). Its bytes are passed on and not looked at.
+    packed: bool,
     session: String,
     answered: Vec<u8>,
     answered_full: bool,
@@ -807,10 +821,11 @@ impl Exchange {
         state.asked.extend_from_slice(piece);
     }
 
-    fn answered(&self, status: u16, stream: bool, session: &str) {
+    fn answered(&self, status: u16, stream: bool, packed: bool, session: &str) {
         let mut state = lock(&self.state);
         state.status = status;
         state.stream = stream;
+        state.packed = packed;
         state.session = cut_bytes(session, 200).to_string();
     }
 
@@ -818,7 +833,7 @@ impl Exchange {
     fn gave(self: &Arc<Self>, piece: &[u8]) {
         let look = {
             let mut state = lock(&self.state);
-            if state.recorded || state.too_large {
+            if state.recorded || state.too_large || state.packed {
                 return;
             }
             if !state.answered_full {
@@ -835,13 +850,19 @@ impl Exchange {
         };
         if look {
             let (seen, finished) = (self.clone(), Instant::now());
-            later(move || seen.look(finished, false));
+            later(self.size(), move || seen.look(finished, false));
         }
+    }
+
+    /// How many bytes are kept of the request and the answer.
+    fn size(&self) -> usize {
+        let state = lock(&self.state);
+        state.asked.len() + state.answered.len()
     }
 
     fn done(self: Arc<Self>) {
         let finished = Instant::now();
-        later(move || self.look(finished, true));
+        later(self.size(), move || self.look(finished, true));
     }
 
     /// Runs on the Hatchling's thread.

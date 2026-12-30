@@ -307,6 +307,19 @@ fn without_sign_in(text: &str) -> String {
     out
 }
 
+/// Gives the first characters of a text the way the patterns expect them, so that a number or an
+/// address cannot pass because of the characters it is written with: full-width letters, signs and
+/// digits and Arabic digits become the ordinary ones, every hyphen and dash becomes "-", and
+/// characters that nobody sees are left out.
+fn plain_signs(text: &str) -> impl Iterator<Item = char> + '_ {
+    narrowed(text).filter_map(|sign| match sign as u32 {
+        0xad | 0x200b | 0x2060 | 0xfeff => None,
+        point @ (0x660..=0x669 | 0x6f0..=0x6f9) => char::from_digit(point & 0xf, 10),
+        0x2010..=0x2015 | 0x2212 => Some('-'),
+        _ => Some(sign),
+    })
+}
+
 /// Reads the first characters of a text with full-width letters and digits as the ordinary ones.
 fn narrowed(text: &str) -> impl Iterator<Item = char> + '_ {
     text.chars()
@@ -331,7 +344,7 @@ pub(crate) fn safe_value(name: &str, value: &str) -> String {
     if private_name(name) {
         return String::new();
     }
-    let spaced: String = narrowed(value)
+    let spaced: String = plain_signs(value)
         .map(|sign| if space_like(sign) { ' ' } else { sign })
         .collect();
     let text = one_space_each(&spaced);
@@ -366,6 +379,7 @@ pub(crate) fn safe_value(name: &str, value: &str) -> String {
     let text = GIVEN_SECRET
         .replace_all(&without_sign_in(&text), "${1}=…")
         .into_owned();
+    let text = BANK_ACCOUNT.replace_all(&text, "[number]").into_owned();
     let text = EMAIL_IN_TEXT.replace_all(&text, "[email]").into_owned();
     let text = SOCIAL_SEC.replace_all(&text, "[number]").into_owned();
     let bytes = text.as_bytes();
@@ -441,8 +455,8 @@ fn has_digit_and_length(word: &str) -> bool {
 /// a digit in it. A bank account number is replaced by a marker. Then the reason goes through
 /// `safe_value`. Known limit: it cannot recognise a person's name, a street address or a date of birth.
 pub(crate) fn safe_reason(reason: &str) -> String {
-    let narrow: String = narrowed(reason).collect();
-    let marked = DIRECTION_MARKS.replace_all(&narrow, "");
+    let plain: String = plain_signs(reason).collect();
+    let marked = DIRECTION_MARKS.replace_all(&plain, "");
     let spaced: String = marked
         .chars()
         .map(|sign| if space_like(sign) { ' ' } else { sign })

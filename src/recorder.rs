@@ -20,6 +20,7 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{sync_channel, SyncSender, TrySendError};
 use std::sync::{Arc, LazyLock, Mutex, MutexGuard, OnceLock};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -442,9 +443,9 @@ pub(crate) struct Inner {
     settings_address: String,
     timeout: Duration,
     agent: ureq::Agent,
-    pub(crate) no_values: bool,
-    no_real_ids: bool,
-    no_address: bool,
+    pub(crate) no_values: AtomicBool,
+    no_real_ids: AtomicBool,
+    no_address: AtomicBool,
     id_secret: Vec<u8>,
     now: Box<dyn Fn() -> i64 + Send + Sync>,
     pub(crate) state: Mutex<State>,
@@ -533,9 +534,9 @@ impl Recorder {
             settings_address: format!("{base}/v1/settings"),
             timeout,
             agent,
-            no_values: options.never_send_values,
-            no_real_ids: options.never_send_real_ids,
-            no_address: options.never_send_address,
+            no_values: AtomicBool::new(options.never_send_values),
+            no_real_ids: AtomicBool::new(options.never_send_real_ids),
+            no_address: AtomicBool::new(options.never_send_address),
             id_secret: secret.into_bytes(),
             now,
             state: Mutex::new(State::default()),
@@ -651,6 +652,16 @@ impl Inner {
         lock(&self.state).tools = known;
     }
 
+    /// Two servers can share one recorder. What either of them never wants sent is never sent for both.
+    pub(crate) fn restrict(&self, no_values: bool, no_real_ids: bool, no_address: bool) {
+        let mut state = lock(&self.state);
+        self.no_values.fetch_or(no_values, Ordering::Relaxed);
+        self.no_real_ids.fetch_or(no_real_ids, Ordering::Relaxed);
+        if self.no_address.fetch_or(no_address, Ordering::Relaxed) || no_address {
+            state.reached_at = String::new();
+        }
+    }
+
     pub(crate) fn paused(&self) -> bool {
         self.now() < lock(&self.state).paused_until
     }
@@ -667,7 +678,7 @@ impl Inner {
     /// What the switches in the app say, as this copy of the server last knew it. It only looks at what is in memory.
     pub(crate) fn listed(&self) -> SwitchesOn {
         let state = lock(&self.state);
-        if self.no_values || !self.knows(&state) {
+        if self.no_values.load(Ordering::Relaxed) || !self.knows(&state) {
             return SwitchesOn::default();
         }
         SwitchesOn {
@@ -720,7 +731,7 @@ impl Inner {
     pub(crate) fn report(&self, text: &str, kind: &str, mut seen: Facts) {
         guarded(|| {
             let mut state = lock(&self.state);
-            if self.no_values
+            if self.no_values.load(Ordering::Relaxed)
                 || state.reports.len() >= MAX_REPORTS
                 || !matches!(kind, "missing" | "problem" | "praise")
             {
@@ -759,7 +770,7 @@ impl Inner {
 
     fn record_one(&self, mut call: Facts) {
         let mut state = lock(&self.state);
-        if !call.server_address.is_empty() && !self.no_address {
+        if !call.server_address.is_empty() && !self.no_address.load(Ordering::Relaxed) {
             let address = public_address(&call.server_address);
             if !address.is_empty() {
                 state.reached_at = address;
@@ -807,14 +818,14 @@ impl Inner {
         // The message of a call that did not work is kept only after the filter for secrets, and
         // not at all once this copy knows that "error messages" is off, which it is unless the
         // customer turned it on.
-        if !self.no_values
+        if !self.no_values.load(Ordering::Relaxed)
             && !call.error_text.trim().is_empty()
             && (state.errors_on || !self.knows(&state))
         {
             item.error_text = safe_reason(&call.error_text);
         }
         // What the switches in the app add. Each is kept only when the customer's code allows them.
-        if call.switches && !self.no_values {
+        if call.switches && !self.no_values.load(Ordering::Relaxed) {
             item.intent = "none";
             if let Some(text) = call
                 .intent_text
@@ -859,7 +870,7 @@ impl Inner {
         let (Some(known), Some(given)) = (known, given.and_then(Json::object)) else {
             return Vec::new();
         };
-        if self.no_values
+        if self.no_values.load(Ordering::Relaxed)
             || given.is_empty()
             || (self.settings_are_fresh(state) && !state.turned_on.contains_key(tool))
         {
@@ -920,7 +931,10 @@ impl Inner {
     /// value goes through the filter for secrets.
     fn values_of(&self, state: &State, item: &mut Queued) -> Vec<Json> {
         let mut out = Vec::new();
-        if item.given.is_empty() || !self.settings_are_fresh(state) {
+        if self.no_values.load(Ordering::Relaxed)
+            || item.given.is_empty()
+            || !self.settings_are_fresh(state)
+        {
             return out;
         }
         let Some(modes) = state
@@ -968,7 +982,10 @@ impl Inner {
     /// sent in the last day. Each goes next to its scrambled form.
     fn names_of(&self, state: &State, batch: &[Queued]) -> Vec<(String, String, String)> {
         let mut out = Vec::new();
-        if self.no_real_ids || state.real_ids.is_empty() || !self.settings_are_fresh(state) {
+        if self.no_real_ids.load(Ordering::Relaxed)
+            || state.real_ids.is_empty()
+            || !self.settings_are_fresh(state)
+        {
             return out;
         }
         let mut taken = HashSet::new();
@@ -1322,7 +1339,7 @@ impl Inner {
         let mut out = Vec::new();
         let names = {
             let mut state = lock(&self.state);
-            let fresh = self.settings_are_fresh(&state);
+            let fresh = self.settings_are_fresh(&state) && !self.no_values.load(Ordering::Relaxed);
             let (with_intent, with_model, with_like, with_errors) = (
                 state.intent_on && fresh,
                 state.model_on && fresh,

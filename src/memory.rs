@@ -9,6 +9,7 @@
 //! what the service says replaces it. The Hatchlings for the other languages keep the same file.
 
 use std::path::PathBuf;
+use std::sync::atomic::Ordering;
 
 use crate::json::Json;
 use crate::recorder::{guarded, lock, Inner, REMEMBERED};
@@ -55,7 +56,7 @@ impl Inner {
     /// It is called once, when the server is given to the one line, never during a call.
     pub(crate) fn use_memory(&self, folder: Option<PathBuf>, endpoint: &str) {
         guarded(|| {
-            let Some(folder) = folder.filter(|_| !self.no_values) else {
+            let Some(folder) = folder.filter(|_| !self.no_values.load(Ordering::Relaxed)) else {
                 return;
             };
             // The name holds a fingerprint of the server's key, so that it cannot be guessed and holds nothing of the key.

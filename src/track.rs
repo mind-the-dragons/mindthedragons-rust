@@ -18,8 +18,10 @@ use crate::switches::{own_tools, Report};
 
 /// The customer's `identify` may take this long. After that the call is recorded without IDs.
 const IDENTIFY_WITHIN: Duration = Duration::from_secs(2);
-/// At most this many pieces of work wait for the Hatchling's thread. Past that, new ones are dropped.
+/// At most this many pieces of work wait for the Hatchling's thread, and at most this many bytes of
+/// requests and answers with them. Past that, new ones are dropped.
 const MAX_WAITING_WORK: usize = 2000;
+pub(crate) const MAX_WAITING_BYTES: usize = 32 * 1024 * 1024;
 /// How many connections' AI app names are remembered.
 const MAX_REMEMBERED_APPS: usize = 2000;
 
@@ -168,42 +170,52 @@ impl fmt::Debug for Options {
 
 type Job = Box<dyn FnOnce() + Send>;
 
-static WORK: OnceLock<SyncSender<Job>> = OnceLock::new();
-static WAITING: (Mutex<usize>, Condvar) = (Mutex::new(0), Condvar::new());
+static WORK: OnceLock<SyncSender<(Job, usize)>> = OnceLock::new();
+/// How many pieces of work wait, and how many bytes they hold on to.
+static WAITING: (Mutex<(usize, usize)>, Condvar) = (Mutex::new((0, 0)), Condvar::new());
 
-fn one_done() {
+fn one_done(size: usize) {
     let mut waiting = lock(&WAITING.0);
-    *waiting = waiting.saturating_sub(1);
-    if *waiting == 0 {
+    waiting.0 = waiting.0.saturating_sub(1);
+    waiting.1 = waiting.1.saturating_sub(size);
+    if waiting.0 == 0 {
         WAITING.1.notify_all();
     }
 }
 
-/// Hands a piece of work to the Hatchling's thread. Fast, and never blocks: when too much waits, the work is dropped.
-pub(crate) fn later(job: impl FnOnce() + Send + 'static) {
+/// Hands a piece of work to the Hatchling's thread. `size` is how many bytes it holds on to. Fast,
+/// and never blocks: when too much waits, the work is dropped.
+pub(crate) fn later(size: usize, job: impl FnOnce() + Send + 'static) {
     let work = WORK.get_or_init(|| {
-        let (work, jobs) = sync_channel::<Job>(MAX_WAITING_WORK);
+        let (work, jobs) = sync_channel::<(Job, usize)>(MAX_WAITING_WORK);
         let _ = std::thread::Builder::new()
             .name("mindthedragons".to_string())
             .spawn(move || {
-                for job in jobs {
+                for (job, size) in jobs {
                     // A problem in our code must never reach the customer's server.
                     guarded(job);
-                    one_done();
+                    one_done(size);
                 }
             });
         work
     });
-    *lock(&WAITING.0) += 1;
-    if work.try_send(Box::new(job)).is_err() {
-        one_done();
+    {
+        let mut waiting = lock(&WAITING.0);
+        if waiting.1 + size > MAX_WAITING_BYTES {
+            return;
+        }
+        waiting.0 += 1;
+        waiting.1 += size;
+    }
+    if work.try_send((Box::new(job), size)).is_err() {
+        one_done(size);
     }
 }
 
 /// Waits until the work that waits is done.
 fn drain_work() {
     let mut waiting = lock(&WAITING.0);
-    while *waiting > 0 {
+    while waiting.0 > 0 {
         waiting = WAITING
             .1
             .wait(waiting)
@@ -240,7 +252,7 @@ pub(crate) static TRACKED: Mutex<Option<HashMap<String, Arc<Inner>>>> = Mutex::n
 fn recorder_for(options: &Options) -> Arc<Inner> {
     let mut tracked = lock(&TRACKED);
     let id = format!("{}\n{}", options.endpoint, options.key);
-    tracked
+    let recorder = tracked
         .get_or_insert_with(HashMap::new)
         .entry(id)
         .or_insert_with(|| {
@@ -259,7 +271,13 @@ fn recorder_for(options: &Options) -> Arc<Inner> {
             )
             .inner
         })
-        .clone()
+        .clone();
+    recorder.restrict(
+        options.never_send_values,
+        options.never_send_real_ids,
+        options.never_send_address,
+    );
+    recorder
 }
 
 /// Where the switches are remembered. Tests put it elsewhere.
@@ -310,7 +328,7 @@ impl Core {
         guarded(|| {
             if self.switches && self.recorder.refresh_is_due() {
                 let recorder = self.recorder.clone();
-                later(move || recorder.refresh());
+                later(0, move || recorder.refresh());
             }
         });
     }
@@ -464,4 +482,34 @@ pub(crate) fn remembered_app(session: &str) -> String {
         .as_ref()
         .and_then(|apps| apps.names.get(cut_bytes(session, 200)).cloned())
         .unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{drain_work, later, MAX_WAITING_BYTES};
+    use crate::recorder::lock;
+    use std::sync::mpsc::channel;
+    use std::sync::{Arc, Mutex};
+
+    #[test]
+    fn work_that_holds_too_many_bytes_is_dropped() {
+        // Other tests use the same thread, so what is asked here is little less than the limit.
+        let part = MAX_WAITING_BYTES - 1024 * 1024;
+        drain_work();
+        let ran = Arc::new(Mutex::new(Vec::new()));
+        let note = |number: i32| {
+            let ran = ran.clone();
+            move || lock(&ran).push(number)
+        };
+        let (go, wait) = channel::<()>();
+        later(part, move || {
+            let _ = wait.recv();
+        });
+        later(part, note(1));
+        go.send(()).expect("the thread waits");
+        drain_work();
+        later(part, note(2));
+        drain_work();
+        assert_eq!(*lock(&ran), [2]);
+    }
 }

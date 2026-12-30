@@ -6,6 +6,7 @@ use crate::recorder::{
     tool_version, AnswerFacts, Call, Facts, Identity, InvalidInput, Outcome, Recorder,
     RecorderOptions, VERSION,
 };
+use crate::track::{Core, Options};
 
 fn tools() -> Option<String> {
     Some(format!("[{SIGHTINGS}]"))
@@ -423,4 +424,46 @@ fn a_recorder_made_by_a_servers_own_code_sends_in_the_background() {
         Some(13.0)
     );
     assert_eq!(calls[0].text_at("client"), Some("Dragon Desktop"));
+}
+
+#[test]
+fn what_one_of_two_servers_never_wants_sent_is_never_sent() {
+    let sink = Sink::saying(
+        r#"{"values":{"list_sightings":{"limit":"all"}},"real_ids":["user"],"errors":"message"}"#,
+    );
+    let mut options = Options::new("test-key-not-real", sink.url.clone()).tools(tools().unwrap());
+    let recorder = Core::new(options.clone()).recorder.clone();
+    let record = || {
+        recorder.record(Facts {
+            tool: "list_sightings".into(),
+            outcome: Outcome::Error,
+            error_text: "The archive is closed".into(),
+            server_address: "https://mcp.dragons.com/mcp".into(),
+            inputs: Some(json(r#"{"limit":7}"#)),
+            identity: Some(Identity::user("user-4711")),
+            ..Default::default()
+        });
+    };
+    record();
+    recorder.flush();
+    assert!(sink.text().contains(r#""value":"7""#), "{}", sink.text());
+    assert!(sink.text().contains("user-4711"));
+    let before = sink.text().len();
+    // One call waits while the second server starts, with stricter settings.
+    record();
+    options.never_send_values = true;
+    options.never_send_real_ids = true;
+    options.never_send_address = true;
+    assert!(std::sync::Arc::ptr_eq(
+        &recorder,
+        &Core::new(options).recorder
+    ));
+    record();
+    recorder.flush();
+    assert_eq!(sink.records("tool_call").len(), 3);
+    let later = sink.text()[before..].to_string();
+    for never in ["tool_values", "archive", "user-4711"] {
+        assert!(!later.contains(never), "{never}: {later}");
+    }
+    assert_eq!(sink.last_header("x-mtd-address"), "");
 }

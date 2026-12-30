@@ -51,6 +51,8 @@
   { "parts": ["Authentication failed for acme/my-repo"], "want": "Authentication failed for acme/my-repo" },
   { "parts": ["Login failed at 12:30"], "want": "Login failed at 12:30" },
   { "parts": ["The auth server localhost:8080 refused the call."], "want": "The auth server localhost:8080 refused the call." },
-  { "parts": ["MCP error -32602: Invalid arguments for tool list_briefs: limit must be at most 50"], "want": "MCP error -32602: Invalid arguments for tool list_briefs: limit must be at most 50" }
+  { "parts": ["MCP error -32602: Invalid arguments for tool list_briefs: limit must be at most 50"], "want": "MCP error -32602: Invalid arguments for tool list_briefs: limit must be at most 50" },
+  { "parts": ["Charge the card 4111\u2011", "1111\u2011", "1111\u2011", "1111 again."], "want": null },
+  { "parts": ["Write to dana\u2060", "@", "example.com about it."], "want": "Write to [email] about it." }
  ]
 }
