@@ -14,7 +14,7 @@ The Hatchling is the part that runs on your server. It is one line in your code.
 cargo add mindthedragons
 ```
 
-Your server's key and the address to send to (the endpoint) come from Mind the Dragons when you add your server. Keep the key in a secret named `MINDTHEDRAGONS_KEY`. Never write it into your code.
+Your server's key comes from Mind the Dragons when you add your server. The address to send to (the endpoint) is the same for every server: `https://ingest.mindthedragons.com`. The `https://` is required. Keep the key in a secret named `MINDTHEDRAGONS_KEY`. Never write it into your code.
 
 ## The one line
 
@@ -32,7 +32,7 @@ let service: StreamableHttpService<MyServer, LocalSessionManager> =
 // The one line.
 let service = mindthedragons::track(
     service,
-    Options::new(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default(), "ENDPOINT"),
+    Options::new(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default(), "https://ingest.mindthedragons.com"),
 );
 
 let router = axum::Router::new().nest_service("/mcp", service);
@@ -43,7 +43,7 @@ As a layer, for an `axum` router or any other `tower` stack:
 ```rust
 let router = axum::Router::new()
     .nest_service("/mcp", service)
-    .layer(mindthedragons::layer(Options::new(key, "ENDPOINT")));
+    .layer(mindthedragons::layer(Options::new(key, "https://ingest.mindthedragons.com")));
 ```
 
 Wrap the MCP service itself, inside your own sign-in layer. In `axum` that means: add the Hatchling's layer before the layer of your sign-in. Wrap a service once, never twice: otherwise every call is recorded twice.
@@ -56,7 +56,7 @@ use rmcp::ServiceExt;
 let (stdin, stdout) = mindthedragons::track_stdio(
     tokio::io::stdin(),
     tokio::io::stdout(),
-    Options::new(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default(), "ENDPOINT"),
+    Options::new(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default(), "https://ingest.mindthedragons.com"),
 );
 
 MyServer::new().serve((stdin, stdout)).await?.waiting().await?;
@@ -103,7 +103,7 @@ Optional, and recommended. With it you can see the numbers for one user, one acc
 ```rust
 use mindthedragons::{Identity, Options};
 
-let options = Options::new(key, "ENDPOINT").identify(|seen| {
+let options = Options::new(key, "https://ingest.mindthedragons.com").identify(|seen| {
     // Where your sign-in keeps the user: here, in the request's extensions.
     let user = seen.extension::<SignedIn>()?;
     Some(Identity::user(user.id.clone()).account(user.org_id.clone()))
@@ -137,7 +137,7 @@ Some tools start a job that takes minutes and answer "still working". That answe
 2. A server with its own "still working" answer adds one setting:
 
 ```rust
-let options = Options::new(key, "ENDPOINT").still_working(|answer, _tool| {
+let options = Options::new(key, "https://ingest.mindthedragons.com").still_working(|answer, _tool| {
     serde_json::from_str::<serde_json::Value>(answer)
         .is_ok_and(|answer| answer["structuredContent"]["status"] == "running")
 });
@@ -158,7 +158,7 @@ Some things are turned on in the Mind the Dragons app, with no change to your co
 **What agents see.** "Likes", "Reasons for calls", "What is missing", "Feedback" and "AI model name" add an optional input or a tool to your server, so your code has to allow them first, once:
 
 ```rust
-let options = Options::new(key, "ENDPOINT").allow_app_switches();
+let options = Options::new(key, "https://ingest.mindthedragons.com").allow_app_switches();
 ```
 
 Without it nothing in the Hatchling ever touches a request or an answer. With it:
@@ -178,7 +178,7 @@ use mindthedragons::{Call, InvalidInput, Outcome, Recorder, RecorderOptions};
 
 let recorder = Recorder::new(RecorderOptions {
     key: std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default(),
-    endpoint: "ENDPOINT".into(),
+    endpoint: "https://ingest.mindthedragons.com".into(),
     tools: Some(tools_as_json),
     ..Default::default()
 });
@@ -202,7 +202,7 @@ recorder.record(Call {
 | Setting | What it does |
 |---|---|
 | `key` | The key for this server. With no key the Hatchling does nothing. |
-| `endpoint` | The address records are sent to. With no address the Hatchling does nothing. |
+| `endpoint` | The address records are sent to: `https://ingest.mindthedragons.com`. With no address the Hatchling does nothing. |
 | `tools` | Your server's tool definitions, as it lists them, as JSON text. Optional: without it they are read from the server's own answers to `tools/list`. |
 | `path` | Only requests to this path are looked at, as the wrapped service sees the path. Default: paths that end in `/mcp`, and requests that carry MCP headers. |
 | `identify` | Says who a call is for. |
