@@ -736,18 +736,11 @@ mod tests {
 
     /// Reads one of the lists of cases that every Hatchling and the ingest service share.
     fn cases(name: &str) -> Vec<Json> {
-        let here = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-        for folder in [here.join("tests/cases"), here.join("..")] {
-            if let Ok(text) = std::fs::read(folder.join(name)) {
-                let file = Json::read(&text).expect("the list of cases is JSON");
-                return file
-                    .get("cases")
-                    .and_then(Json::list)
-                    .cloned()
-                    .expect("the list has cases");
-            }
-        }
-        panic!("the list of cases {name} was not found");
+        crate::tests::case_file(name)
+            .get("cases")
+            .and_then(Json::list)
+            .cloned()
+            .expect("the list has cases")
     }
 
     fn joined(case: &Json) -> String {

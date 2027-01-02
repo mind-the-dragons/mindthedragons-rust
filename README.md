@@ -14,7 +14,7 @@ The Hatchling is the part that runs on your server. It is one line in your code.
 cargo add mindthedragons
 ```
 
-Your server's key comes from Mind the Dragons when you add your server. The address to send to (the endpoint) is the same for every server: `https://ingest.mindthedragons.com`. The `https://` is required. Keep the key in a secret named `MINDTHEDRAGONS_KEY`. Never write it into your code.
+Your server's key comes from Mind the Dragons when you add your server. That is all the Hatchling needs: it knows the address to send to. Keep the key in a secret named `MINDTHEDRAGONS_KEY`. Never write it into your code.
 
 ## The one line
 
@@ -32,7 +32,7 @@ let service: StreamableHttpService<MyServer, LocalSessionManager> =
 // The one line.
 let service = mindthedragons::track(
     service,
-    Options::new(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default(), "https://ingest.mindthedragons.com"),
+    Options::with_key(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default()),
 );
 
 let router = axum::Router::new().nest_service("/mcp", service);
@@ -43,7 +43,7 @@ As a layer, for an `axum` router or any other `tower` stack:
 ```rust
 let router = axum::Router::new()
     .nest_service("/mcp", service)
-    .layer(mindthedragons::layer(Options::new(key, "https://ingest.mindthedragons.com")));
+    .layer(mindthedragons::layer(Options::with_key(key)));
 ```
 
 Wrap the MCP service itself, inside your own sign-in layer. In `axum` that means: add the Hatchling's layer before the layer of your sign-in. Wrap a service once, never twice: otherwise every call is recorded twice.
@@ -56,7 +56,7 @@ use rmcp::ServiceExt;
 let (stdin, stdout) = mindthedragons::track_stdio(
     tokio::io::stdin(),
     tokio::io::stdout(),
-    Options::new(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default(), "https://ingest.mindthedragons.com"),
+    Options::with_key(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default()),
 );
 
 MyServer::new().serve((stdin, stdout)).await?.waiting().await?;
@@ -103,7 +103,7 @@ Optional, and recommended. With it you can see the numbers for one user, one acc
 ```rust
 use mindthedragons::{Identity, Options};
 
-let options = Options::new(key, "https://ingest.mindthedragons.com").identify(|seen| {
+let options = Options::with_key(key).identify(|seen| {
     // Where your sign-in keeps the user: here, in the request's extensions.
     let user = seen.extension::<SignedIn>()?;
     Some(Identity::user(user.id.clone()).account(user.org_id.clone()))
@@ -137,7 +137,7 @@ Some tools start a job that takes minutes and answer "still working". That answe
 2. A server with its own "still working" answer adds one setting:
 
 ```rust
-let options = Options::new(key, "https://ingest.mindthedragons.com").still_working(|answer, _tool| {
+let options = Options::with_key(key).still_working(|answer, _tool| {
     serde_json::from_str::<serde_json::Value>(answer)
         .is_ok_and(|answer| answer["structuredContent"]["status"] == "running")
 });
@@ -158,12 +158,12 @@ Some things are turned on in the Mind the Dragons app, with no change to your co
 **What agents see.** "Likes", "Reasons for calls", "What is missing", "Feedback" and "AI model name" add an optional input or a tool to your server, so your code has to allow them first, once:
 
 ```rust
-let options = Options::new(key, "https://ingest.mindthedragons.com").allow_app_switches();
+let options = Options::with_key(key).allow_app_switches();
 ```
 
 Without it nothing in the Hatchling ever touches a request or an answer. With it:
 
-1. While a switch is on in the app, your server's list of tools goes out with what the switch adds.
+1. While a switch is on in the app, your server's list of tools goes out with what the switch adds. While "Likes", "Reasons for calls", "What is missing" or "Feedback" is on, your server's introduction (`instructions`) also has a short text that asks agents for it, after your own opening lines. Your own text is not changed.
 2. What a switch adds to a call is taken out before your server sees the call. A request with nothing of ours in it reaches your server byte for byte.
 3. A call to an added tool goes to your server first, so your own sign-in still decides who gets an answer. Your server has no such tool and says so, and only then does the agent get the added tool's answer. An answer in which your server refuses the request for another reason goes out as it is.
 4. It never waits on the network. Everything it adds has a name that starts with `mindthedragons_`. A tool that has an input of the same name itself is left alone.
@@ -178,7 +178,6 @@ use mindthedragons::{Call, InvalidInput, Outcome, Recorder, RecorderOptions};
 
 let recorder = Recorder::new(RecorderOptions {
     key: std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default(),
-    endpoint: "https://ingest.mindthedragons.com".into(),
     tools: Some(tools_as_json),
     ..Default::default()
 });
@@ -197,12 +196,12 @@ recorder.record(Call {
 
 ## Settings
 
-`Options::new(key, endpoint)` and then, for each setting, a field of the same name. `identify`, `still_working`, `allow_app_switches` and `tools` can also be set by calling them, as in the examples above.
+`Options::with_key(key)`, or `Options::new(key, endpoint)` to name an address, and then, for each setting, a field of the same name. `identify`, `still_working`, `allow_app_switches` and `tools` can also be set by calling them, as in the examples above.
 
 | Setting | What it does |
 |---|---|
 | `key` | The key for this server. With no key the Hatchling does nothing. |
-| `endpoint` | The address records are sent to: `https://ingest.mindthedragons.com`. With no address the Hatchling does nothing. |
+| `endpoint` | Optional. The address records are sent to. Without it that is `https://ingest.mindthedragons.com`. Records always go out over `https://`, also when the address is given without it or with `http://`. Only a stand-in on the same computer (`localhost`) is reached over `http://`. An address that cannot be used is mentioned once in the server's log, and nothing is sent. |
 | `tools` | Your server's tool definitions, as it lists them, as JSON text. Optional: without it they are read from the server's own answers to `tools/list`. |
 | `path` | Only requests to this path are looked at, as the wrapped service sees the path. Default: paths that end in `/mcp`, and requests that carry MCP headers. |
 | `identify` | Says who a call is for. |
@@ -228,7 +227,7 @@ The Hatchling reads and writes JSON itself and works out its fingerprints itself
 For a server over standard input and output that needs nothing of the web:
 
 ```toml
-mindthedragons = { version = "0.1", default-features = false, features = ["tokio", "rustls"] }
+mindthedragons = { version = "0.2", default-features = false, features = ["tokio", "rustls"] }
 ```
 
 ## What it runs on
@@ -241,7 +240,7 @@ Rust 1.85 or later. It is tested with `rmcp` 3.17.0, over HTTP with `axum` 0.8 a
 2. A failed call is recorded only once your server's tools are known, from its answer to `tools/list` or from `tools`.
 3. A request of more than 256 KB is not recorded. An answer is read up to 2 MB.
 4. With the switches allowed, an answer is only changed when your server sends it as plain JSON or as an event stream, not packed, and a request of more than 1 MB is handed on as it arrived.
-5. A request or a list of tools that is changed is written out again as JSON, without spaces. Its numbers stay as they were written, and its names keep their order.
+5. A request, a list of tools or an introduction that is changed is written out again as JSON, without spaces. Its numbers stay as they were written, and its names keep their order.
 6. It does not promise that every record arrives. Call `mindthedragons::flush(time)` before your program ends to send what still waits in memory.
 
 ## Working on the Hatchling

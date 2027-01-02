@@ -360,8 +360,8 @@ fn it_never_panics_and_gives_up_on_a_batch_it_cannot_send() {
     // Without a key, or with an address that is not a web address, nothing is sent at all.
     for (key, endpoint) in [
         ("", "https://ingest.test"),
+        ("", ""),
         ("k", "file:///etc/passwd"),
-        ("k", ""),
     ] {
         let silent = Recorder::new(RecorderOptions {
             key: key.into(),

@@ -12,7 +12,7 @@ use crate::json::{cut_bytes, Json};
 use crate::memory::memory_folder;
 use crate::observe::{record_call, sent_by, CallSeen, KnownTools, Taken};
 use crate::recorder::{
-    all_recorders, guarded, lock, Facts, Identity, Inner, Recorder, RecorderOptions,
+    all_recorders, clean_endpoint, guarded, lock, Facts, Identity, Inner, Recorder, RecorderOptions,
 };
 use crate::switches::{own_tools, Report};
 
@@ -72,7 +72,8 @@ type StillWorking = Arc<dyn Fn(&str, &str) -> bool + Send + Sync>;
 pub struct Options {
     /// The key for this server. With no key the Hatchling does nothing.
     pub key: String,
-    /// The address records are sent to. With no address the Hatchling does nothing.
+    /// The address records are sent to. Leave it empty: the usual address is then used. With an
+    /// address that cannot be used the Hatchling does nothing, and says so once on standard error.
     pub endpoint: String,
     /// The server's list of tools, as it gives it to AI apps: the JSON text of a list. Optional:
     /// without it the tools are read from the server's own answers to "tools/list".
@@ -91,6 +92,10 @@ pub struct Options {
     /// Allows the switches in the Mind the Dragons app that add an input or a tool to this
     /// server: likes, reasons for calls, AI model name, what is missing and feedback. Each is
     /// turned on and off in the app. Without it nothing ever touches a request or an answer.
+    ///
+    /// While one of them but the AI model name is on, the introduction this server sends to an
+    /// AI app that connects ("instructions") also has a few sentences that ask agents for them.
+    /// They come after your own opening lines. Your own text is not changed.
     pub allow_app_switches: bool,
     /// Makes sure no value an agent sends and no error message ever leaves this server,
     /// whatever is turned on in the Mind the Dragons app. It also rules out the switches that
@@ -106,7 +111,13 @@ pub struct Options {
 }
 
 impl Options {
-    /// The settings with the server's key and the address records are sent to.
+    /// The settings with the server's key. Records go to the usual address.
+    pub fn with_key(key: impl Into<String>) -> Self {
+        Options::new(key, "")
+    }
+
+    /// The settings with the server's key and the address records are sent to. An empty address
+    /// means the usual one, as with [`Options::with_key`].
     pub fn new(key: impl Into<String>, endpoint: impl Into<String>) -> Self {
         Options {
             key: key.into(),
@@ -150,8 +161,14 @@ impl Options {
         self
     }
 
-    pub(crate) fn usable(&self) -> bool {
-        !self.key.is_empty() && !self.endpoint.is_empty()
+    /// The settings with the address made safe, or `None` when nothing can be sent with them:
+    /// there is no key, or the address is a wrong one. Then the Hatchling does nothing at all.
+    pub(crate) fn ready(mut self) -> Option<Self> {
+        if self.key.is_empty() {
+            return None;
+        }
+        self.endpoint = clean_endpoint(&self.endpoint)?;
+        Some(self)
     }
 }
 

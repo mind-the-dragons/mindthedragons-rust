@@ -37,7 +37,7 @@ const MAX_SWITCH_REQUEST: usize = 1024 * 1024;
 /// like it. Wrap the MCP service itself, inside your own sign-in layer, so that `identify` is
 /// given the request your sign-in already looked at.
 ///
-/// With no key or no endpoint the service it hands back only passes everything on.
+/// With no key the service it hands back only passes everything on.
 pub fn track<S>(service: S, options: Options) -> Tracked<S> {
     Tracked {
         inner: service,
@@ -53,7 +53,7 @@ pub fn layer(options: Options) -> TrackLayer {
 }
 
 fn core_for(options: Options) -> Option<Arc<Core>> {
-    guarded(|| options.usable().then(|| Core::new(options))).flatten()
+    guarded(|| options.ready().map(Core::new)).flatten()
 }
 
 /// Says who the call under way is for, from inside a tool: give it the extensions of the
@@ -292,8 +292,8 @@ where
 }
 
 /// Holds back an answer that is not a stream until it is whole, and sends it as the server
-/// wrote it, unless it holds the answer to a request for the list of tools or to a call to an
-/// added tool.
+/// wrote it, unless it holds the answer to a request for the list of tools or the server's
+/// introduction, or to a call to an added tool.
 async fn held_whole<RB>(
     seen: &Arc<Exchange>,
     noted: &Arc<Asked>,
@@ -522,7 +522,7 @@ impl<RB: Body> ResponseBody<RB> {
 
     /// Keeps a piece of a stream that is looked at before it goes out. Each event goes out as
     /// soon as it is complete: byte for byte as the server wrote it, unless it is the answer to
-    /// a request for the list of tools or to a call to an added tool.
+    /// a request for the list of tools or the server's introduction, or to a call to an added tool.
     fn hold(&mut self, piece: &[u8]) {
         let (Some(events), Some(seen)) = (self.events.as_mut(), self.seen.as_ref()) else {
             self.ready.push_back(Bytes::copy_from_slice(piece));

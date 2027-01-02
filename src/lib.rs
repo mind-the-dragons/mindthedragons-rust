@@ -8,7 +8,7 @@
 //! # fn mcp_service() -> impl Clone { }
 //! let service = mindthedragons::track(
 //!     mcp_service(),
-//!     mindthedragons::Options::new(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default(), "https://..."),
+//!     mindthedragons::Options::with_key(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default()),
 //! );
 //! # }
 //! ```
@@ -19,7 +19,7 @@
 //! let (stdin, stdout) = mindthedragons::track_stdio(
 //!     std::io::stdin(),
 //!     std::io::stdout(),
-//!     mindthedragons::Options::new(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default(), "https://..."),
+//!     mindthedragons::Options::with_key(std::env::var("MINDTHEDRAGONS_KEY").unwrap_or_default()),
 //! );
 //! ```
 //!

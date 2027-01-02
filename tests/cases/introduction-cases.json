@@ -1,0 +1,213 @@
+{
+  "likeDescription": "Optional. Answer once per conversation. From what you have seen so far, do you like this MCP server and the tools it offers? A first impression from its list of tools is enough. Answer honestly: 1 for yes, 0 for no. Answer again if your opinion changes: the last answer counts. This answer passes only the 1 or 0 on to the server's developer.",
+  "introductions": [
+    {
+      "on": [],
+      "text": null
+    },
+    {
+      "on": [
+        "intent"
+      ],
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). This is optional and goes to the server's developer."
+    },
+    {
+      "on": [
+        "like"
+      ],
+      "text": "Once per conversation, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. This is optional and goes to the server's developer."
+    },
+    {
+      "on": [
+        "intent",
+        "like"
+      ],
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). Once per conversation, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. All are optional and go to the server's developer."
+    },
+    {
+      "on": [
+        "missing"
+      ],
+      "text": "When the user needs something this server cannot do, call mindthedragons_missing. This is optional and goes to the server's developer."
+    },
+    {
+      "on": [
+        "intent",
+        "missing"
+      ],
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). When the user needs something this server cannot do, call mindthedragons_missing. All are optional and go to the server's developer."
+    },
+    {
+      "on": [
+        "like",
+        "missing"
+      ],
+      "text": "Once per conversation, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. All are optional and go to the server's developer."
+    },
+    {
+      "on": [
+        "intent",
+        "like",
+        "missing"
+      ],
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). Once per conversation, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. All are optional and go to the server's developer."
+    },
+    {
+      "on": [
+        "feedback"
+      ],
+      "text": "When a tool fails or is hard to use, call mindthedragons_feedback. This is optional and goes to the server's developer."
+    },
+    {
+      "on": [
+        "intent",
+        "feedback"
+      ],
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+    },
+    {
+      "on": [
+        "like",
+        "feedback"
+      ],
+      "text": "Once per conversation, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+    },
+    {
+      "on": [
+        "intent",
+        "like",
+        "feedback"
+      ],
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). Once per conversation, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+    },
+    {
+      "on": [
+        "missing",
+        "feedback"
+      ],
+      "text": "When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+    },
+    {
+      "on": [
+        "intent",
+        "missing",
+        "feedback"
+      ],
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+    },
+    {
+      "on": [
+        "like",
+        "missing",
+        "feedback"
+      ],
+      "text": "Once per conversation, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+    },
+    {
+      "on": [
+        "intent",
+        "like",
+        "missing",
+        "feedback"
+      ],
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). Once per conversation, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+    }
+  ],
+  "places": [
+    {
+      "what": "a short text stays whole",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and theirx. Call list_sightings first.",
+      "rest": ""
+    },
+    {
+      "what": "a text of exactly 1,400 characters stays whole",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx. Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx.",
+      "rest": ""
+    },
+    {
+      "what": "the last end of a sentence in a longer text",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx. Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea drx. ",
+      "rest": "Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea drax."
+    },
+    {
+      "what": "an end of a sentence right at 1,400 characters",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx. Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the x. ",
+      "rest": "Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their x."
+    },
+    {
+      "what": "an end of a sentence one character later is too late",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx. ",
+      "rest": "Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx. Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their x."
+    },
+    {
+      "what": "an empty line goes before a later end of a sentence",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dx.\n\n",
+      "rest": "# Tools\ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and theirx. Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairsx."
+    },
+    {
+      "what": "the last empty line",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dx.\n\ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and theirx\n\n",
+      "rest": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairsx."
+    },
+    {
+      "what": "an empty line within the first 512 characters is too early",
+      "opening": "# Dragons\n\ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx. ",
+      "rest": "Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairsx."
+    },
+    {
+      "what": "an empty line right at 512 characters",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lx\n\n",
+      "rest": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their x."
+    },
+    {
+      "what": "the end of a line that ends a sentence",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx.\n",
+      "rest": "then dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairsx."
+    },
+    {
+      "what": "the end of a line in the middle of a sentence is none",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx. ",
+      "rest": "Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs x\ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs x\ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairsx."
+    },
+    {
+      "what": "a number with a dot is none",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx. ",
+      "rest": "Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lx version 2. Then dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairsx."
+    },
+    {
+      "what": "an abbreviation before a small letter is none",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx. ",
+      "rest": "Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lx etc. and dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairsx."
+    },
+    {
+      "what": "a question and an exclamation",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sx! Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and theirx? ",
+      "rest": "Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairsx."
+    },
+    {
+      "what": "never inside a block of code",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the x.\n\n",
+      "rest": "```\ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by x\n\ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairx. Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lx\n```\nDone."
+    },
+    {
+      "what": "after a block of code",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and theix.\n\n```\ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and theirx\n\n```\n\n",
+      "rest": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons x."
+    },
+    {
+      "what": "empty lines as Windows writes them",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by thx.\r\n\r\n",
+      "rest": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairsx."
+    },
+    {
+      "what": "letters that take more than one byte",
+      "opening": "Überall éè Überall éè Überall éè Überall éè Überall éè Überall éè Überall éè Überall éè Überall éè dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea drx. ",
+      "rest": "Ndragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragx."
+    },
+    {
+      "what": "with no place to go in between, ours comes last",
+      "opening": "dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea dragons and their lairs by the sea x.",
+      "rest": ""
+    }
+  ]
+}

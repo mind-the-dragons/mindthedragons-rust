@@ -1,6 +1,8 @@
 //! The checks. They need no MCP package: a hand-written MCP server stands in, and a small web
 //! server on this computer stands in for the ingest service.
 
+mod endpoint;
+mod introduction;
 mod recorder;
 mod stdio;
 #[cfg(feature = "tower")]
@@ -212,6 +214,30 @@ fn use_own_memory_folder() {
             std::env::temp_dir().join(format!("mindthedragons-tests-{}", std::process::id()));
         *lock(&crate::track::MEMORY_FOLDER) = Some(folder);
     });
+}
+
+/// Every address a check asked for that is not on this computer. Nothing was sent to them.
+pub(crate) static STRAYED: Mutex<Vec<String>> = Mutex::new(Vec::new());
+
+/// Says whether an address is on this computer. Every request the checks make passes here first,
+/// so none of them reaches the real service, also not one that gives no address.
+pub(crate) fn stays_here(address: &str) -> bool {
+    let here = address.starts_with("http://127.0.0.1:");
+    if !here {
+        lock(&STRAYED).push(address.to_string());
+    }
+    here
+}
+
+/// Everything in one of the lists of cases that every Hatchling shares.
+pub(crate) fn case_file(name: &str) -> Json {
+    let here = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    for folder in [here.join("tests/cases"), here.join("..")] {
+        if let Ok(text) = std::fs::read(folder.join(name)) {
+            return Json::read(&text).expect("the list of cases is JSON");
+        }
+    }
+    panic!("the list of cases {name} was not found");
 }
 
 pub(crate) fn json(text: &str) -> Json {

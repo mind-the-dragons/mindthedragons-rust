@@ -32,14 +32,14 @@ const MAX_WAITING_CALLS: usize = 1000;
 /// with `tokio::io::AsyncRead` and `tokio::io::AsyncWrite`.
 ///
 /// A server over standard input and output has no HTTP request: the `identify` setting is given
-/// a [`Seen`] without one. With no key or no endpoint the pair only passes everything on.
+/// a [`Seen`] without one. With no key the pair only passes everything on.
 pub fn track_stdio<R, W>(
     reader: R,
     writer: W,
     options: Options,
 ) -> (TrackedReader<R>, TrackedWriter<W>) {
     let session = guarded(|| {
-        options.usable().then(|| {
+        options.ready().map(|options| {
             Arc::new(Session {
                 core: Core::new(options),
                 held: Mutex::new(Vec::new()),

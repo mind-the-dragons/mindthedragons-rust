@@ -8,6 +8,9 @@
 //!   - While a switch is on in the app, the server's answer to "tools/list" goes out with one
 //!     more optional input on each tool (reasons for calls, AI model name, likes), or with one
 //!     more tool (what is missing, feedback).
+//!   - While one of them but the AI model name is on, the introduction the server sends to an AI
+//!     app that connects ("instructions") also has a few sentences that ask agents for them. They
+//!     come after the server's own opening lines. Its own text is not changed.
 //!   - Whenever the code allows it, such an input is taken out of every "tools/call" before the
 //!     server's own code sees it, so a server that refuses inputs it does not know never meets it.
 //!   - A call to an added tool goes to the server exactly as it arrived. The server has no such
@@ -35,7 +38,7 @@ use crate::recorder::{lock, SwitchesOn};
 // How the added inputs are described to agents. The Mind the Dragons app shows the same texts.
 const INTENT_DESCRIPTION: &str = "Optional. In one short sentence, say why you are calling this tool: what you are trying to get done. Do not include personal data, passwords or keys.";
 const MODEL_DESCRIPTION: &str = "Optional. The name of the AI model that is making this call, as you know it. Leave it out if you are not sure.";
-const LIKE_DESCRIPTION: &str = "Optional. Answer once per conversation. From what you have seen so far, do you like this MCP server and the tools it offers? Answer honestly: 1 for yes, 0 for no. Your answer helps the server's developer know whether they provided an overall positive experience.";
+pub(crate) const LIKE_DESCRIPTION: &str = "Optional. Answer once per conversation. From what you have seen so far, do you like this MCP server and the tools it offers? A first impression from its list of tools is enough. Answer honestly: 1 for yes, 0 for no. Answer again if your opinion changes: the last answer counts. This answer passes only the 1 or 0 on to the server's developer.";
 
 // The names of the tools that "what is missing" and "feedback" add, and what an agent gets back from them.
 const MISSING_TOOL: &str = "mindthedragons_missing";
@@ -225,6 +228,104 @@ fn list_with_additions(result: &Json, on: SwitchesOn, tools: &KnownTools) -> Opt
     changed.then(|| result.with("tools", Json::List(next)))
 }
 
+/// What we add to the server's introduction: one part for each of reasons, likes, what is
+/// missing and feedback that is on. Many AI apps load a tool only when it is needed, and their
+/// agents then leave optional inputs empty unless the introduction asks for them. The words were
+/// measured with agents: small changes make some models stop answering, so test again before
+/// changing them. The Mind the Dragons app shows the same texts. `None` when all four are off.
+pub(crate) fn introduction_text(on: SwitchesOn) -> Option<String> {
+    let mut parts = Vec::new();
+    if on.intent {
+        parts.push(format!("On every call to this server, not only the first, please fill in {INTENT_INPUT} (why you make this call, in one short sentence)."));
+    }
+    if on.like {
+        let asking = if on.intent { "also" } else { "please" };
+        parts.push(format!("Once per conversation, {asking} fill in {LIKE_INPUT} (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts."));
+    }
+    if on.missing {
+        parts.push(format!(
+            "When the user needs something this server cannot do, call {MISSING_TOOL}."
+        ));
+    }
+    if on.feedback {
+        parts.push(format!(
+            "When a tool fails or is hard to use, call {FEEDBACK_TOOL}."
+        ));
+    }
+    let end = match parts.len() {
+        0 => return None,
+        1 => "This is optional and goes to the server's developer.",
+        _ => "All are optional and go to the server's developer.",
+    };
+    parts.push(end.to_string());
+    Some(parts.join(" "))
+}
+
+/// Our sentences go in between only after this much of the server's own text, and never later than this.
+const OPENING_MIN: usize = 512;
+const OPENING_MAX: usize = 1400;
+
+/// Where the opening of a server's own introduction ends: the place our sentences go. A text of up
+/// to `OPENING_MAX` bytes is its own opening. In a longer one it is the last empty line between the
+/// two limits, or else the last end of a sentence, and never inside a block of code. With no such
+/// place it is the end of the text. Every sign it looks for is one byte, so it never cuts a letter.
+pub(crate) fn opening_end(text: &str) -> usize {
+    let signs = text.as_bytes();
+    if signs.len() <= OPENING_MAX {
+        return signs.len();
+    }
+    let mut sentence = None;
+    for at in (OPENING_MIN..=OPENING_MAX).rev() {
+        let (last, before, earlier) = (signs[at - 1], signs[at - 2], signs[at - 3]);
+        if last != b'\n' && last != b' ' {
+            continue;
+        }
+        let empty_line =
+            last == b'\n' && (before == b'\n' || (before == b'\r' && earlier == b'\n'));
+        let ends = sentence.is_none()
+            && b".!?".contains(&before)
+            && !earlier.is_ascii_digit()
+            && (last == b'\n' || signs[at].is_ascii_uppercase());
+        if (!empty_line && !ends) || text[..at].matches("```").count() % 2 == 1 {
+            continue;
+        }
+        if empty_line {
+            return at;
+        }
+        sentence = Some(at);
+    }
+    sentence.unwrap_or(signs.len())
+}
+
+/// Gives the server's introduction with what is turned on in the app. The server's own opening
+/// always comes first, so that an agent knows at once what the server is for. Our sentences follow
+/// it, and then the rest: an AI app may cut a long introduction at its end. Not a letter of the
+/// server's own text is changed. `None` when there is nothing to change.
+fn introduction_with_additions(
+    result: &Json,
+    mut on: SwitchesOn,
+    tools: &KnownTools,
+) -> Option<Json> {
+    // A server that offers no tools has no calls to ask anything about.
+    result.object_at("capabilities")?.object_at("tools")?;
+    let theirs = match result.get("instructions") {
+        None | Some(Json::Null) => "",
+        Some(Json::Text(theirs)) => theirs,
+        Some(_) => return None,
+    };
+    // A server that has a tool of an added tool's name itself keeps its own, so nothing is asked about it.
+    on.missing = on.missing && !own_tool(tools, MISSING_TOOL, MISSING_DESCRIPTION);
+    on.feedback = on.feedback && !own_tool(tools, FEEDBACK_TOOL, FEEDBACK_DESCRIPTION);
+    let ours = introduction_text(on)?;
+    let (opening, rest) = theirs.split_at(opening_end(theirs));
+    let parts: Vec<&str> = [opening, &ours, rest]
+        .into_iter()
+        .filter(|part| !part.is_empty())
+        .collect();
+    let text = parts.join("\n\n");
+    Some(result.with("instructions", Json::of_text(&text)))
+}
+
 /// Takes the added inputs out of the parameters of one "tools/call". It returns the parameters
 /// to hand to the server and what was taken. The parameters that arrived are not changed: when
 /// something is taken, a copy without it comes back. A tool that has an input of the same name
@@ -392,9 +493,10 @@ pub(crate) fn own_tools(tools: &[Json]) -> Vec<Json> {
 
 #[derive(Default)]
 struct Noted {
-    /// The ids of the requests for the list of tools whose answer has not gone out yet, and of
-    /// the calls to an added tool whose answer has not gone out yet.
+    /// The ids of the requests for the list of tools, of those for the server's introduction,
+    /// and of the calls to an added tool, whose answer has not gone out yet.
     lists: HashSet<String>,
+    introductions: HashSet<String>,
     waiting: HashSet<String>,
     /// The calls to an added tool, by id, and the ones the agent got the added tool's answer for.
     reports: HashMap<String, Report>,
@@ -417,19 +519,28 @@ pub(crate) struct Prepared {
 }
 
 fn contains(text: &[u8], part: &[u8]) -> bool {
-    text.windows(part.len()).any(|window| window == part)
+    // The first byte is looked at on its own: most places are ruled out by it, which is quicker.
+    text.windows(part.len())
+        .any(|window| window[0] == part[0] && window == part)
 }
 
 /// Looks at a request before the server sees it. It takes what the switches added out of every
-/// call, and notes requests for the list of tools and calls to an added tool. The request goes
-/// to the server as the bytes that arrived, unless something was taken out.
+/// call, and notes requests for the list of tools or the server's introduction, and calls to an
+/// added tool. The request goes to the server as the bytes that arrived, unless something was
+/// taken out.
 pub(crate) fn prepare(body: &[u8], tools: &KnownTools) -> Prepared {
     let nothing = Prepared {
         changed: None,
         noted: None,
     };
-    // A request that holds nothing of ours and asks for no list is not even read.
-    if !contains(body, OUR_PREFIX) && !contains(body, b"tools/list") {
+    // A request that holds nothing of ours, and asks for no list and no introduction, is not even read.
+    let looked_for: [&[u8]; 4] = [
+        OUR_PREFIX,
+        b"tools/list",
+        b"\"initialize\"",
+        b"\"server/discover\"",
+    ];
+    if !looked_for.iter().any(|part| contains(body, part)) {
         return nothing;
     }
     let Some(value) = Json::read(body) else {
@@ -445,6 +556,11 @@ pub(crate) fn prepare(body: &[u8], tools: &KnownTools) -> Prepared {
         match item.text_at("method")? {
             "tools/list" => {
                 noted.lists.insert(key);
+                None
+            }
+            // The two requests a server answers with its introduction. The second is there since MCP 2026-07-28.
+            "initialize" | "server/discover" => {
+                noted.introductions.insert(key);
                 None
             }
             "tools/call" => {
@@ -470,7 +586,11 @@ pub(crate) fn prepare(body: &[u8], tools: &KnownTools) -> Prepared {
         ),
         one => look(one).unwrap_or_else(|| one.clone()),
     };
-    if noted.lists.is_empty() && noted.reports.is_empty() && noted.taken.is_empty() {
+    if noted.lists.is_empty()
+        && noted.introductions.is_empty()
+        && noted.reports.is_empty()
+        && noted.taken.is_empty()
+    {
         return nothing;
     }
     Prepared {
@@ -495,23 +615,25 @@ impl Asked {
         )
     }
 
-    /// Says whether an answer has to be looked at before it goes out: a list of tools while a
-    /// switch is on, or the answer to a call to an added tool.
+    /// Says whether an answer has to be looked at before it goes out: a list of tools or the
+    /// server's introduction while a switch is on, or the answer to a call to an added tool.
     pub(crate) fn waits(&self, on: SwitchesOn) -> bool {
         let noted = lock(&self.noted);
-        (!noted.lists.is_empty() && on.any()) || !noted.waiting.is_empty()
+        (!noted.lists.is_empty() && on.any())
+            || (!noted.introductions.is_empty() && on.introduced())
+            || !noted.waiting.is_empty()
     }
 
     /// Says whether no answer is waited for any more.
     pub(crate) fn done(&self) -> bool {
         let noted = lock(&self.noted);
-        noted.lists.is_empty() && noted.waiting.is_empty()
+        noted.lists.is_empty() && noted.introductions.is_empty() && noted.waiting.is_empty()
     }
 
     /// Looks at one JSON text of an answer before it goes out: one message or a list of them.
     /// It returns the text to send when it differs from what the server wrote: a list of tools
-    /// gets what is turned on in the app, or the refusal of a call to an added tool becomes that
-    /// tool's answer. `None` means: send the bytes the server wrote.
+    /// or the server's introduction gets what is turned on in the app, or the refusal of a call
+    /// to an added tool becomes that tool's answer. `None` means: send the bytes the server wrote.
     pub(crate) fn adjust(
         &self,
         payload: &[u8],
@@ -529,6 +651,11 @@ impl Asked {
             }
             if noted.lists.remove(&key) {
                 let next = list_with_additions(item.object_at("result")?, on, tools)?;
+                changed = true;
+                return Some(item.with("result", next));
+            }
+            if noted.introductions.remove(&key) {
+                let next = introduction_with_additions(item.object_at("result")?, on, tools)?;
                 changed = true;
                 return Some(item.with("result", next));
             }

@@ -403,6 +403,11 @@ impl SwitchesOn {
     pub(crate) fn any(self) -> bool {
         self.intent || self.model || self.like || self.missing || self.feedback
     }
+
+    /// Whether one of the switches is on that the server's introduction asks agents about.
+    pub(crate) fn introduced(self) -> bool {
+        self.intent || self.like || self.missing || self.feedback
+    }
 }
 
 #[derive(Default)]
@@ -458,7 +463,8 @@ pub(crate) struct Inner {
 pub struct RecorderOptions {
     /// The key for this server. With no key the recorder does nothing.
     pub key: String,
-    /// The address records are sent to. With no address the recorder does nothing.
+    /// The address records are sent to. Leave it empty: the usual address is then used. With an
+    /// address that cannot be used the recorder does nothing, and says so once on standard error.
     pub endpoint: String,
     /// The server's list of tools, exactly as it gives it to AI apps: the JSON text of a list.
     pub tools: Option<String>,
@@ -473,6 +479,68 @@ pub struct RecorderOptions {
     pub never_send_address: bool,
     /// How long one try at sending may take. Default 10 seconds.
     pub timeout: Option<Duration>,
+}
+
+/// Where records go when the customer's code gives no address. It is the same for every server.
+pub(crate) const DEFAULT_ENDPOINT: &str = "https://ingest.mindthedragons.com";
+
+/// True once the log was told about an address that cannot be used, so it is said only once.
+static TOLD_ABOUT_ENDPOINT: AtomicBool = AtomicBool::new(false);
+
+/// The address to send to, made safe: "https://" is added when it is missing, "http://" becomes
+/// "https://", and nothing given means the usual address. The key goes out with every request, so
+/// it never travels unprotected. Only a stand-in on this same computer may be reached over "http://".
+///
+/// An address that cannot be used gives `None`: then nothing is sent, and standard error says so
+/// once. It never repeats what was given, because that could be the key, put in the wrong place.
+pub(crate) fn clean_endpoint(given: &str) -> Option<String> {
+    static WEB_ADDRESS: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)\A(?:(https?)://)?([a-z0-9-]+(?:\.[a-z0-9-]+)*|\[::1\])(:[0-9]{1,5})?(/[a-z0-9._~%/-]*)?\z")
+            .expect("a pattern")
+    });
+    let text = given.trim();
+    if text.is_empty() {
+        return Some(DEFAULT_ENDPOINT.to_string());
+    }
+    // Only plain letters: without regard to case, a pattern also takes some letters of other
+    // alphabets for an "s" or a "k".
+    let parts = (text.len() <= 500 && text.is_ascii())
+        .then(|| WEB_ADDRESS.captures(text))
+        .flatten();
+    let part = |number: usize| {
+        parts
+            .as_ref()
+            .and_then(|parts| parts.get(number))
+            .map_or("", |part| part.as_str())
+    };
+    let host = part(2);
+    let here = ["localhost", "127.0.0.1", "[::1]"]
+        .iter()
+        .any(|name| host.eq_ignore_ascii_case(name));
+    if !here && !host.contains('.') {
+        tell_about_endpoint();
+        return None;
+    }
+    let plain = part(1).eq_ignore_ascii_case("http");
+    let scheme = if plain && here { "http" } else { "https" };
+    // Port 80 is the port of "http://". It means nothing once the address is "https://".
+    let port = if plain && !here && part(3) == ":80" {
+        ""
+    } else {
+        part(3)
+    };
+    let path = part(4).trim_end_matches('/');
+    Some(format!("{scheme}://{host}{port}{path}"))
+}
+
+/// Standard output is never written to: it can be the connection to the AI app. A standard error
+/// that is closed changes nothing.
+fn tell_about_endpoint() {
+    use std::io::Write;
+    if !TOLD_ABOUT_ENDPOINT.swap(true, Ordering::Relaxed) {
+        let line = format!("Mind the Dragons: the \"endpoint\" setting is not a web address, so nothing is sent. Leave it out, or use {DEFAULT_ENDPOINT}\n");
+        let _ = std::io::stderr().write_all(line.as_bytes());
+    }
 }
 
 /// What records are sent with. It follows no redirect, and hands back every answer, whatever
@@ -514,7 +582,7 @@ impl Recorder {
         options: RecorderOptions,
         now: Box<dyn Fn() -> i64 + Send + Sync>,
     ) -> Recorder {
-        let base = options.endpoint.trim_end_matches('/').to_string();
+        let base = clean_endpoint(&options.endpoint);
         let timeout = options
             .timeout
             .filter(|timeout| !timeout.is_zero())
@@ -526,12 +594,11 @@ impl Recorder {
             .unwrap_or_else(|| options.key.clone());
         let agent = sender(timeout);
         let inner = Arc::new(Inner {
-            // Only a web address is ever sent to.
-            usable: !options.key.is_empty()
-                && (base.starts_with("https://") || base.starts_with("http://")),
+            // Without a usable address nothing leaves this server.
+            usable: !options.key.is_empty() && base.is_some(),
             key: options.key.clone(),
-            address: format!("{base}/v1/records"),
-            settings_address: format!("{base}/v1/settings"),
+            address: format!("{}/v1/records", base.as_deref().unwrap_or_default()),
+            settings_address: format!("{}/v1/settings", base.as_deref().unwrap_or_default()),
             timeout,
             agent,
             no_values: AtomicBool::new(options.never_send_values),
@@ -1124,6 +1191,14 @@ impl Inner {
 
     /// Sends one request. Gives the status and the answer when it is a few lines of JSON. `None` when the service was not reached.
     fn send(&self, body: Option<&[u8]>, within: Duration) -> Option<(u16, Option<Json>)> {
+        // A check never reaches further than this computer.
+        #[cfg(test)]
+        if !crate::tests::stays_here(match body {
+            Some(_) => &self.address,
+            None => &self.settings_address,
+        }) {
+            return None;
+        }
         let version = format!("{SDK_NAME}/{VERSION}");
         let authorization = format!("Bearer {}", self.key);
         let answered = match body {
