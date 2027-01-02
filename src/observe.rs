@@ -178,6 +178,18 @@ pub(crate) fn sent_by(params: &Json, connected: &str) -> (String, String, String
     (client, String::new(), String::new())
 }
 
+/// The name of the model that made a call. An app that names its model on the call itself knows it
+/// for certain, so that name goes before the one the agent wrote. Only that name is read.
+pub(crate) fn model_said(params: &Json, written: Option<Json>) -> Option<Json> {
+    params
+        .object_at("_meta")
+        .and_then(|meta| meta.object_at("x-codex-turn-metadata"))
+        .and_then(|turn| turn.text_at("model"))
+        .filter(|named| named.len() <= 1024 && !named.trim().is_empty())
+        .map(|named| Json::Text(named.to_string()))
+        .or(written)
+}
+
 /// Reads MCP's own way for a server to say "this is a long job": the answer is a task, not the
 /// tool's result. `None` for any other answer.
 fn task_outcome(result: &Json) -> Option<Outcome> {
@@ -696,7 +708,7 @@ pub(crate) fn record_call(
         let taken = seen.taken.unwrap_or_default();
         facts.switches = true;
         facts.intent_text = taken.intent;
-        facts.model_text = taken.model;
+        facts.model_text = model_said(&seen.params, taken.model);
         facts.like_text = taken.like;
     }
     recorder.record(facts);

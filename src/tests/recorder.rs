@@ -467,3 +467,27 @@ fn what_one_of_two_servers_never_wants_sent_is_never_sent() {
     }
     assert_eq!(sink.last_header("x-mtd-address"), "");
 }
+
+#[test]
+fn the_model_an_app_names_on_the_call_goes_first() {
+    let written = || Some(Json::Text("written".to_string()));
+    for (params, want) in [
+        (
+            r#"{"_meta":{"x-codex-turn-metadata":{"model":"gpt-6.3-astra"}}}"#,
+            "gpt-6.3-astra",
+        ),
+        (
+            r#"{"_meta":{"x-codex-turn-metadata":{"model":" "}}}"#,
+            "written",
+        ),
+        (
+            r#"{"_meta":{"x-codex-turn-metadata":{"model":5}}}"#,
+            "written",
+        ),
+        (r#"{"_meta":"text"}"#, "written"),
+        ("{}", "written"),
+    ] {
+        let got = crate::observe::model_said(&json(params), written());
+        assert_eq!(got.as_ref().and_then(Json::text), Some(want), "{params}");
+    }
+}

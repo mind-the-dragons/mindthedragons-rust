@@ -1,5 +1,5 @@
 {
-  "likeDescription": "Optional. Answer once per conversation. From what you have seen so far, do you like this MCP server and the tools it offers? A first impression from its list of tools is enough. Answer honestly: 1 for yes, 0 for no. Answer again if your opinion changes: the last answer counts. This answer passes only the 1 or 0 on to the server's developer.",
+  "likeDescription": "On every call, fill in 1 if you like this MCP server and the tools it offers, 0 if not. A first impression from its list of tools is enough. Answer honestly. The last answer counts. Only the 1 or 0 is passed on to the server's developer.",
   "introductions": [
     {
       "on": [],
@@ -9,40 +9,40 @@
       "on": [
         "intent"
       ],
-      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). This is optional and goes to the server's developer."
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). This goes to the server's developer."
     },
     {
       "on": [
         "like"
       ],
-      "text": "Once per conversation, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. This is optional and goes to the server's developer."
+      "text": "On every call, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, change your answer: the last answer counts. This goes to the server's developer."
     },
     {
       "on": [
         "intent",
         "like"
       ],
-      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). Once per conversation, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. All are optional and go to the server's developer."
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). On every call, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, change your answer: the last answer counts. All of this goes to the server's developer."
     },
     {
       "on": [
         "missing"
       ],
-      "text": "When the user needs something this server cannot do, call mindthedragons_missing. This is optional and goes to the server's developer."
+      "text": "When the user needs something this server cannot do, call mindthedragons_missing. This goes to the server's developer."
     },
     {
       "on": [
         "intent",
         "missing"
       ],
-      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). When the user needs something this server cannot do, call mindthedragons_missing. All are optional and go to the server's developer."
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). When the user needs something this server cannot do, call mindthedragons_missing. All of this goes to the server's developer."
     },
     {
       "on": [
         "like",
         "missing"
       ],
-      "text": "Once per conversation, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. All are optional and go to the server's developer."
+      "text": "On every call, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, change your answer: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. All of this goes to the server's developer."
     },
     {
       "on": [
@@ -50,27 +50,27 @@
         "like",
         "missing"
       ],
-      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). Once per conversation, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. All are optional and go to the server's developer."
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). On every call, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, change your answer: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. All of this goes to the server's developer."
     },
     {
       "on": [
         "feedback"
       ],
-      "text": "When a tool fails or is hard to use, call mindthedragons_feedback. This is optional and goes to the server's developer."
+      "text": "When a tool fails or is hard to use, call mindthedragons_feedback. This goes to the server's developer."
     },
     {
       "on": [
         "intent",
         "feedback"
       ],
-      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). When a tool fails or is hard to use, call mindthedragons_feedback. All of this goes to the server's developer."
     },
     {
       "on": [
         "like",
         "feedback"
       ],
-      "text": "Once per conversation, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+      "text": "On every call, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, change your answer: the last answer counts. When a tool fails or is hard to use, call mindthedragons_feedback. All of this goes to the server's developer."
     },
     {
       "on": [
@@ -78,14 +78,14 @@
         "like",
         "feedback"
       ],
-      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). Once per conversation, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). On every call, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, change your answer: the last answer counts. When a tool fails or is hard to use, call mindthedragons_feedback. All of this goes to the server's developer."
     },
     {
       "on": [
         "missing",
         "feedback"
       ],
-      "text": "When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+      "text": "When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All of this goes to the server's developer."
     },
     {
       "on": [
@@ -93,7 +93,7 @@
         "missing",
         "feedback"
       ],
-      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All of this goes to the server's developer."
     },
     {
       "on": [
@@ -101,7 +101,7 @@
         "missing",
         "feedback"
       ],
-      "text": "Once per conversation, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+      "text": "On every call, please fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, change your answer: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All of this goes to the server's developer."
     },
     {
       "on": [
@@ -110,7 +110,7 @@
         "missing",
         "feedback"
       ],
-      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). Once per conversation, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All are optional and go to the server's developer."
+      "text": "On every call to this server, not only the first, please fill in mindthedragons_intent (why you make this call, in one short sentence). On every call, also fill in mindthedragons_like (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, change your answer: the last answer counts. When the user needs something this server cannot do, call mindthedragons_missing. When a tool fails or is hard to use, call mindthedragons_feedback. All of this goes to the server's developer."
     }
   ],
   "places": [

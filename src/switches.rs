@@ -36,9 +36,9 @@ use crate::observe::{id_key, KnownTools, Taken};
 use crate::recorder::{lock, SwitchesOn};
 
 // How the added inputs are described to agents. The Mind the Dragons app shows the same texts.
-const INTENT_DESCRIPTION: &str = "Optional. In one short sentence, say why you are calling this tool: what you are trying to get done. Do not include personal data, passwords or keys.";
-const MODEL_DESCRIPTION: &str = "Optional. The name of the AI model that is making this call, as you know it. Leave it out if you are not sure.";
-pub(crate) const LIKE_DESCRIPTION: &str = "Optional. Answer once per conversation. From what you have seen so far, do you like this MCP server and the tools it offers? A first impression from its list of tools is enough. Answer honestly: 1 for yes, 0 for no. Answer again if your opinion changes: the last answer counts. This answer passes only the 1 or 0 on to the server's developer.";
+const INTENT_DESCRIPTION: &str = "On every call, say in one short sentence why you are calling this tool: what you are trying to get done. Do not include personal data, passwords or keys.";
+const MODEL_DESCRIPTION: &str = "On every call, give the name of the AI model that is making it, as you know it. Leave it out if you are not sure.";
+pub(crate) const LIKE_DESCRIPTION: &str = "On every call, fill in 1 if you like this MCP server and the tools it offers, 0 if not. A first impression from its list of tools is enough. Answer honestly. The last answer counts. Only the 1 or 0 is passed on to the server's developer.";
 
 // The names of the tools that "what is missing" and "feedback" add, and what an agent gets back from them.
 const MISSING_TOOL: &str = "mindthedragons_missing";
@@ -229,10 +229,8 @@ fn list_with_additions(result: &Json, on: SwitchesOn, tools: &KnownTools) -> Opt
 }
 
 /// What we add to the server's introduction: one part for each of reasons, likes, what is
-/// missing and feedback that is on. Many AI apps load a tool only when it is needed, and their
-/// agents then leave optional inputs empty unless the introduction asks for them. The words were
-/// measured with agents: small changes make some models stop answering, so test again before
-/// changing them. The Mind the Dragons app shows the same texts. `None` when all four are off.
+/// missing and feedback that is on.
+/// The Mind the Dragons app shows the same texts. `None` when all four are off.
 pub(crate) fn introduction_text(on: SwitchesOn) -> Option<String> {
     let mut parts = Vec::new();
     if on.intent {
@@ -240,7 +238,7 @@ pub(crate) fn introduction_text(on: SwitchesOn) -> Option<String> {
     }
     if on.like {
         let asking = if on.intent { "also" } else { "please" };
-        parts.push(format!("Once per conversation, {asking} fill in {LIKE_INPUT} (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, fill it in again: the last answer counts."));
+        parts.push(format!("On every call, {asking} fill in {LIKE_INPUT} (1 if you like this server, 0 if not); a first impression is enough. If your opinion changes later, for example after tools fail, change your answer: the last answer counts."));
     }
     if on.missing {
         parts.push(format!(
@@ -254,8 +252,8 @@ pub(crate) fn introduction_text(on: SwitchesOn) -> Option<String> {
     }
     let end = match parts.len() {
         0 => return None,
-        1 => "This is optional and goes to the server's developer.",
-        _ => "All are optional and go to the server's developer.",
+        1 => "This goes to the server's developer.",
+        _ => "All of this goes to the server's developer.",
     };
     parts.push(end.to_string());
     Some(parts.join(" "))

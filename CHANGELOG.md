@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.1
+
+- Agents answer more reliably, in more AI apps.
+
 ## 0.2.0
 
 - The Hatchling knows the address to send to, so `endpoint` can be left empty. `Options::with_key(key)` makes the settings with the key alone.

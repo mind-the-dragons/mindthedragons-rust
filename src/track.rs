@@ -10,7 +10,7 @@ use std::time::Duration;
 
 use crate::json::{cut_bytes, Json};
 use crate::memory::memory_folder;
-use crate::observe::{record_call, sent_by, CallSeen, KnownTools, Taken};
+use crate::observe::{model_said, record_call, sent_by, CallSeen, KnownTools, Taken};
 use crate::recorder::{
     all_recorders, clean_endpoint, guarded, lock, Facts, Identity, Inner, Recorder, RecorderOptions,
 };
@@ -369,7 +369,7 @@ impl Core {
                 chat,
                 chat_source,
                 switches: true,
-                model_text: taken.and_then(|taken| taken.model),
+                model_text: model_said(&seen.params, taken.and_then(|taken| taken.model)),
                 ..Default::default()
             };
             self.recorder.report(&told.text, &told.kind, facts);

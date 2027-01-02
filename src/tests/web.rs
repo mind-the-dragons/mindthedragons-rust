@@ -499,7 +499,7 @@ async fn with_the_switches_on_the_list_has_the_added_inputs_and_tools_and_calls_
             assert_eq!(added.text_at("type"), Some(kind));
             assert!(added
                 .text_at("description")
-                .is_some_and(|text| text.starts_with("Optional. ")));
+                .is_some_and(|text| text.starts_with("On ")));
         }
         assert!(
             property(&tools, "mindthedragons_feedback", "mindthedragons_model").is_some(),
